@@ -7,9 +7,13 @@ Catalogue of agent skills for Studex. **Catalogue only — nothing here installs
 - `notes/` — one markdown note per skill (YAML frontmatter)
 - `README - How to add a skill.md` — intake process
 
-Updated `2026-11-27` on branch `skills-update-2026-11-27`. Open a PR; do not merge without Agent Chief Lord approval.
+Updated `2026-11-29` on branch `skills-update-2026-11-29`. Open a PR; do not merge without Agent Chief Lord approval.
 
 Never store keys, tokens, invite links, or IPs in this tree.
+
+## Update 2026-11-29
+
+Daily sync added **6** catalogue entries (gsap-timeline, gsap-scrolltrigger, gsap-performance, gsap-plugins, gsap-react, gsap-utils). All **Trusted** official GreenSock skills. Catalogue only — no installs. See `catalogue.csv`, `NEW-2026-11-29.csv` and `notes/`.
 
 ## Update 2026-11-27
 
