@@ -22,6 +22,7 @@ Environment:
                        or "Authorization: Bearer <token>"
   STUDEX_ROOMS_FILE    default ../rooms.json
   STUDEX_SECRETS_FILE  default ./secrets.json (API keys from /secrets; chmod 600, never committed)
+  STUDEX_AGENT_CENTRAL_PAGE  Notion page id for Agent Central (with NOTION_TOKEN on /secrets)
   STUDEX_ROOMS_PRIVATE default ../rooms.private.json (repo, Drive and file links per room; never committed)
   STUDEX_DB            default ./rooms.sqlite3
   PORT                 default 8787
@@ -83,6 +84,7 @@ def mint(cid):
     os.chmod(TOKENS_FILE, 0o600)
     return toks[cid]
 VIEW_TOKEN = os.environ.get("STUDEX_VIEW_TOKEN", "")
+EXTERNAL = {}  # source name -> callable returning one agent record (filled in by optional modules)
 
 # ------------------------------------------------------------------ store ----
 
@@ -212,6 +214,12 @@ def snapshot():
                     "title": a.get("title"),
                     "since": since.get(agent_key(cid, sess.get("name"), a)),
                 })
+
+    # Agents that report from somewhere other than a relay (e.g. Robusca from Notion), placed by rooms.json
+    for r in rooms_cfg:
+        for ext in r.get("external_agents") or []:
+            if ext.get("source") == "agent-central" and EXTERNAL.get("agent-central"):
+                buckets.setdefault(r["id"], []).append(EXTERNAL["agent-central"]())
 
     def counts(agents):
         c = {s: 0 for s in STATUSES + ("offline",)}
@@ -432,6 +440,10 @@ def models_list(online_only: bool = True) -> list[dict]:
 
 import secrets_vault  # noqa: E402  (write-only API key store at /secrets)
 secrets_vault.register(mcp)
+
+import agent_central  # noqa: E402  (Robusca's filing, founder approvals, open PRs)
+agent_central.register(mcp, _viewer_ok)
+EXTERNAL["agent-central"] = agent_central.robusca_agent
 
 
 class McpKey:

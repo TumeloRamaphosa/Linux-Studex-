@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Agent Central</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0805;--panel:#140f07;--panel2:#1f1709;--line:#3a2c10;--amber:#FFB000;--yellow:#FFD21F;--cream:#E8DDBA;--dim:#8a6a1f;--ok:#7FD36B;--bad:#E85D5D}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--amber);font:13px/1.5 'IBM Plex Mono',monospace;text-shadow:0 0 6px rgba(255,176,0,.25)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:14px clamp(16px,3vw,32px);border-bottom:1px solid var(--line)}
+.brand{font:22px/1 'VT323',monospace;letter-spacing:.18em;padding:3px 8px;background:var(--amber);color:var(--bg);text-shadow:none}
+h1{margin:0;font:400 22px/1 'VT323',monospace;letter-spacing:.14em}
+header nav{margin-left:auto;display:flex;gap:8px}
+header nav a,header nav button{color:var(--dim);font:11px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-decoration:none;border:1px solid var(--line);padding:5px 9px;background:none;cursor:pointer}
+main{max-width:1100px;margin:0 auto;padding:20px clamp(16px,3vw,32px) 48px;display:grid;gap:18px}
+h2{font:400 24px/1 'VT323',monospace;letter-spacing:.14em;margin:0 0 10px;display:flex;gap:10px;align-items:baseline}
+h2 small{font:11px 'IBM Plex Mono',monospace;color:var(--dim);letter-spacing:.08em}
+.box{background:var(--panel);border:1px solid var(--line);padding:14px}
+.item{padding:8px 0;border-top:1px solid var(--line);color:var(--cream)}
+.item:first-child{border-top:0}
+.item b{display:block;color:var(--dim);font-weight:400;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+.dec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.dec:first-child{border-top:0}
+.dec .t{color:var(--cream)}
+.dec .st{font-size:10.5px;letter-spacing:.1em;margin-top:3px}
+.st.yes{color:var(--ok)}.st.no{color:var(--bad)}.st.later{color:var(--yellow)}.st.open{color:var(--dim)}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button.a{background:transparent;color:var(--amber);border:1px solid var(--line);font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;padding:7px 10px;cursor:pointer;text-shadow:none}
+button.a:hover,button.a:focus-visible{border-color:var(--amber);outline:none}
+button.a.on{background:var(--amber);color:var(--bg)}
+button.a:disabled{opacity:.4;cursor:default}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:400;font-size:10.5px;letter-spacing:.1em}
+td a{color:var(--cream)}
+.wrap{overflow-x:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input{background:#0B0A07;border:1px solid var(--line);color:var(--cream);font:inherit;padding:7px 9px;min-width:0}
+input:focus-visible{outline:none;border-color:var(--amber)}
+#msg{min-height:18px;font-size:12px}
+.err{color:var(--bad);font-size:12px}
+.note{color:var(--cream);opacity:.8;font-size:12px;margin:0}
+@media (max-width:640px){.dec{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><span class="brand">STUDEX</span><h1>AGENT CENTRAL</h1>
+  <nav><a href="/apps/" target="_top">← OS</a><a href="/" target="_top">ROOMS</a><button type="button" id="refresh">REFRESH</button></nav></header>
+<main>
+  <div id="errors" class="err" role="status" aria-live="polite"></div>
+
+  <section class="box" aria-labelledby="dh">
+    <h2 id="dh">DECISIONS <small id="dcount"></small></h2>
+    <p class="note">Robusca's open owner decisions from her latest filing. Your answer is recorded here and written back to her Agent Central page in Notion. Answering needs your admin key; nothing is sent, spent, merged or deployed by answering.</p>
+    <form class="row" id="unlock" autocomplete="off" style="margin:10px 0">
+      <input id="admin" type="password" placeholder="Admin key (kept in this tab only)" aria-label="Admin key" spellcheck="false" style="flex:1 1 220px">
+      <input id="note" placeholder="Optional note with your answer" aria-label="Note" style="flex:2 1 260px" maxlength="300">
+    </form>
+    <div id="msg" role="status" aria-live="polite"></div>
+    <div id="decisions"></div>
+  </section>
+
+  <section class="box" aria-labelledby="fh">
+    <h2 id="fh">ROBUSCA'S LATEST FILING <small id="fdate"></small></h2>
+    <div id="filing"><p class="note">Loading…</p></div>
+  </section>
+
+  <section class="box" aria-labelledby="ph">
+    <h2 id="ph">OPEN PULL REQUESTS <small id="pcount"></small></h2>
+    <div class="wrap"><table><thead><tr><th scope="col">#</th><th scope="col">TITLE</th><th scope="col">BY</th><th scope="col">UPDATED</th></tr></thead><tbody id="prs"></tbody></table></div>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const store = { get(k){ try { return localStorage.getItem(k) || ''; } catch { return ''; } } };
+  const viewKey = store.get('rooms.key:' + location.origin);   // the session cookie also works on this gateway
+  const ago = iso => { if (!iso) return ''; const m = Math.round((Date.now() - new Date(iso)) / 60000);
+    return m < 60 ? m + 'm ago' : m < 2880 ? Math.round(m / 60) + 'h ago' : Math.round(m / 1440) + 'd ago'; };
+  let data = null, transport = null;
+
+  async function load() {
+    try {
+      const r = await fetch('/agent-central', { cache: 'no-store', headers: viewKey ? { Authorization: 'Bearer ' + viewKey } : {} });
+      if (r.status === 401) { $('errors').textContent = 'View key needed: open Rooms with your key first.'; return; }
+      data = await r.json(); render();
+    } catch { $('errors').textContent = 'Gateway unreachable.'; }
+  }
+
+  function render() {
+    $('errors').textContent = (data.errors || []).join(' · ');
+    const f = data.robusca;
+    $('fdate').textContent = f ? f.heading : '';
+    $('filing').innerHTML = f ? f.items.map(i => `<div class="item">${i.label ? `<b>${esc(i.label)}</b>` : ''}${esc(i.text)}</div>`).join('')
+      : '<p class="note">Agent Central is not connected yet: add NOTION_TOKEN and STUDEX_AGENT_CENTRAL_PAGE on the Secrets page, and share the page with that Notion integration.</p>';
+    const ds = (f && f.decisions) || [];
+    $('dcount').textContent = ds.length ? `${ds.filter(d => !d.answer).length} OPEN OF ${ds.length}` : '';
+    $('decisions').innerHTML = ds.length ? ds.map(d => `
+      <div class="dec" data-id="${esc(d.id)}">
+        <div><div class="t">${esc(d.text)}</div>
+          <div class="st ${d.answer || 'open'}">${d.answer ? esc(d.answer.toUpperCase()) + (d.written ? ' · written to Notion' : ' · saved here, Notion write failed') + (d.note ? ' · ' + esc(d.note) : '') : 'WAITING FOR YOU'}</div></div>
+        <div class="btns">${['yes', 'no', 'later'].map(a => `<button type="button" class="a ${d.answer === a ? 'on' : ''}" data-a="${a}">${a.toUpperCase()}</button>`).join('')}</div>
+      </div>`).join('') : '<p class="note">No open owner decisions in the latest filing.</p>';
+    $('decisions').querySelectorAll('.dec').forEach(row => row.querySelectorAll('button').forEach(b => b.onclick = () => answer(row.dataset.id, b.dataset.a, row)));
+    const prs = data.prs || [];
+    $('pcount').textContent = prs.length ? prs.length + ' OPEN' : '';
+    $('prs').innerHTML = prs.map(p => `<tr><td>${p.number}${p.draft ? ' <span style="color:var(--dim)">draft</span>' : ''}</td><td><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a></td><td>${esc(p.author)}</td><td>${esc(ago(p.updated))}</td></tr>`).join('')
+      || '<tr><td colspan="4" class="note">None.</td></tr>';
+  }
+
+  async function answer(id, a, row) {
+    const key = $('admin').value.trim();
+    if (!key) { $('msg').textContent = 'Enter your admin key first.'; $('admin').focus(); return; }
+    if (!transport) { try { transport = await (await fetch('/secrets/transport', { cache: 'no-store', credentials: 'omit' })).json(); } catch { transport = { ok: false }; } }
+    if (!transport.ok) { $('msg').textContent = 'Open this over HTTPS or Tailscale to answer. The key was not sent.'; return; }
+    row.querySelectorAll('button').forEach(b => b.disabled = true);
+    try {
+      const r = await fetch('/agent-central/decide', { method: 'POST', cache: 'no-store', credentials: 'omit',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+        body: JSON.stringify({ id, answer: a, note: $('note').value.trim() }) });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || r.status);
+      $('msg').textContent = d.written ? `Recorded ${a.toUpperCase()} and written to Robusca's page.` : `Recorded ${a.toUpperCase()} here; Notion write failed: ${d.error}`;
+      $('note').value = ''; await load();
+    } catch (e) { $('msg').textContent = String(e.message || e); row.querySelectorAll('button').forEach(b => b.disabled = false); }
+  }
+
+  $('unlock').onsubmit = e => e.preventDefault();
+  $('refresh').onclick = load;
+  load(); setInterval(() => { if (!document.activeElement || !document.activeElement.closest('.dec, form')) load(); }, 60000);
+})();
+</script>
+</body>
+</html>

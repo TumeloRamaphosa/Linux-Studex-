@@ -3,6 +3,33 @@
   "offline_after_seconds": 90,
   "rooms": [
     {
+      "id": "hq",
+      "name": "Studex HQ",
+      "lead": "Robusca",
+      "accent": "#FFD21F",
+      "about": "Executive orchestration: Robusca's daily filings and the founder's approvals",
+      "computer": {
+        "id": "hq-notion",
+        "label": "Agent Central (Notion)",
+        "kind": "cloud",
+        "note": "Robusca reports through her Notion filing"
+      },
+      "workspaces": [
+        "hq",
+        "command",
+        "agent-central"
+      ],
+      "agents": [
+        "robusca"
+      ],
+      "external_agents": [
+        {
+          "name": "Robusca",
+          "source": "agent-central"
+        }
+      ]
+    },
+    {
       "id": "meat",
       "name": "Studex Meat",
       "lead": "Naledi",

@@ -37,6 +37,9 @@ MAX_VALUE = 8192
 
 # Shown on the page with a short note; any other NAME_LIKE_THIS can be added too.
 KNOWN = {
+    "NOTION_TOKEN": "Notion integration (Agent Central: read Robusca's filing, write founder decisions)",
+    "STUDEX_AGENT_CENTRAL_PAGE": "Notion page id of Agent Central (not secret, kept out of the public repo)",
+    "GITHUB_TOKEN": "GitHub read-only token (open PRs; optional for public repos)",
     "OPENAI_API_KEY": "OpenAI",
     "OLLAMA_API_KEY": "Ollama cloud (local Ollama needs no key)",
     "OLLAMA_BASE_URL": "Ollama server address, if not the default",
