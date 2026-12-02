@@ -11,6 +11,7 @@
 # Usage:
 #   STUDEX_VAULT=~/StudexVault ./scripts/studex-node-bootstrap.sh
 #   WITH_OMH=1 ./scripts/studex-node-bootstrap.sh      # also install oh-my-hermes
+#   WITH_DENCHCLAW=1 ./scripts/studex-node-bootstrap.sh # Sales room: DenchClaw CRM + wiki sync
 # =============================================================================
 set -euo pipefail
 
@@ -58,6 +59,25 @@ if [ "${WITH_OMH:-0}" = "1" ]; then
   log "Installing oh-my-hermes (Hermes Agent operating layer)"
   curl -fsSL https://omher.app/install | sh
   log "Run 'omh setup' once to pick models"
+fi
+
+if [ "${WITH_DENCHCLAW:-0}" = "1" ]; then
+  log "Preparing DenchClaw CRM (Sales & Clients room)"
+  command -v duckdb >/dev/null || curl -fsSL https://install.duckdb.org | sh
+  DUCK_DIR="$HOME/.duckdb/cli/latest"
+  SYNC="python3 $REPO_DIR/scripts/denchclaw/crm-to-wiki.py --vault $VAULT"
+  ( crontab -l 2>/dev/null | grep -v 'crm-to-wiki.py'
+    echo "*/15 * * * * PATH=$DUCK_DIR:/usr/local/bin:/usr/bin:/bin $SYNC >> $HOME/crm-sync.log 2>&1" ) | crontab -
+  log "CRM to wiki sync scheduled every 15 minutes"
+  cat <<DC
+
+DenchClaw needs one interactive step (it asks for your Dench API key), so run it
+yourself in a Herdr terminal on this machine:
+  npx denchclaw@latest bootstrap        # add --skip-daemon-install if there is no systemd
+  $REPO_DIR/scripts/denchclaw/seed-pipeline.sh
+CRM: http://localhost:3100   Gateway: 19001 (use 'openclaw --profile dench ...')
+Telemetry is on by default; see TELEMETRY.md in the DenchClaw repo to turn it off.
+DC
 fi
 
 cat <<EOF

@@ -73,7 +73,10 @@ Use ripgrep, not memory: \`rg -n -i "<term>" "${root}"\`. Search before you writ
   5. Stop after one question. The loop runs the next turn.
 
 ## Clients
-Pages about clients live in the **sales** room. Never copy passwords, ID numbers or card numbers into the wiki.
+- Client pages live in \`wiki/sales/clients/\`. DenchClaw (the CRM) is the source of truth for deals, stages and contacts.
+- The block between \`<!-- crm:start\` and \`<!-- crm:end -->\` is synced from the CRM every 15 minutes. Never edit inside it; change the deal in DenchClaw instead.
+- Write call notes, promises and preferences below the block. \`wiki/sales/pipeline.md\` is generated; do not edit it.
+- Never copy passwords, ID numbers or card numbers into the wiki.
 `;
 }
 

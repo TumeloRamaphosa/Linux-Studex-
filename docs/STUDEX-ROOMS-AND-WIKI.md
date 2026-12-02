@@ -74,6 +74,33 @@ clients, on calls and chat, with the whole business in context.
    objections from the wiki, scored and logged, before they talk to clients.
 6. The same agents appear on the Studex podcast to talk about the business.
 
+### The CRM: DenchClaw (built)
+
+[DenchClaw](https://github.com/DenchHQ/denchclaw) (MIT, built on OpenClaw) is the
+Sales room's CRM and Vera's home. Deals, companies and people live in its DuckDB
+database; its Gmail sync brings our email threads in as interactions.
+It runs on the `studex-sales` Orgo computer (web UI on port 3100, gateway on 19001).
+
+- `scripts/denchclaw/seed-pipeline.sh` adds a **deal** object shown as a kanban
+  board with the software-factory stages: Lead → Discovery Call → Demo →
+  Deposit Paid → Build → Delivered → Follow-up. Deals link to DenchClaw's own
+  company and people records. Safe to run again.
+- `scripts/denchclaw/crm-to-wiki.py` mirrors the CRM into the wiki every 15
+  minutes (cron, set up by the bootstrap with `WITH_DENCHCLAW=1`): one page per
+  client in `wiki/sales/clients/` and a generated `wiki/sales/pipeline.md`.
+  Only the block between the `crm:start` and `crm:end` markers is rewritten, so
+  agents' call notes, promises and preferences are kept. It reads a copy of the
+  database, so a running DenchClaw is never locked.
+- The CRM leads, the wiki mirrors: change deals in DenchClaw, write knowledge in
+  the wiki.
+
+Lead sources feeding the Lead stage:
+- [OpenOutreach](https://github.com/eracle/OpenOutreach) (GPLv3, self-hosted):
+  finds B2B prospects that fit our products and emails them from our own mailbox.
+  Replies land in Gmail, which DenchClaw syncs.
+- CashClaw (already in the Dark Factory rig): paid missions from marketplaces
+  become deals once a client commits.
+
 **Selling like a luxury watch house** (fundamentals we copy from how Rolex
 boutiques sell): relationship before the sale, a client book with every
 promise and preference, sell the story and a demo built for them, hold the
@@ -89,6 +116,8 @@ These rules are written into the Sales room's `program.md`.
 | Speech | Whisper (STT), Kokoro or Piper (TTS) | ElevenLabs, Deepgram |
 | On-screen avatar | MuseTalk, LivePortrait | Tavus, HeyGen Interactive Avatar |
 | WhatsApp | [Evolution API](https://github.com/EvolutionAPI/evolution-api), Baileys (unofficial) | WhatsApp Cloud API (Meta) |
+| CRM | [DenchClaw](https://github.com/DenchHQ/denchclaw) (built in) | HubSpot, Attio |
+| Outbound lead generation | [OpenOutreach](https://github.com/eracle/OpenOutreach) | Apollo, Instantly |
 | Client research and demo notebooks | [Open Notebook](https://github.com/lfnovo/open-notebook) | NotebookLM |
 | Memory per client | [Honcho](https://github.com/plastic-labs/honcho) (self-host) | Honcho cloud |
 | Agent runtimes | Hermes Agent + [oh-my-hermes](https://github.com/rlaope/oh-my-hermes), OpenClaw, Claude Code | |

@@ -61,7 +61,9 @@ for room in "${ROOMS[@]}"; do
   done
   [ "$status" = "running" ] || { echo "[$room] computer did not start (status: $status)"; continue; }
 
-  cmd="nohup bash -c 'curl -fsSL https://raw.githubusercontent.com/TumeloRamaphosa/linux-studex-/$BRANCH/scripts/studex-node-bootstrap.sh | STUDEX_BRANCH=$BRANCH bash' > ~/studex-bootstrap.log 2>&1 &"
+  extra=""
+  [ "$room" = "sales" ] && extra="WITH_DENCHCLAW=1"
+  cmd="nohup bash -c 'curl -fsSL https://raw.githubusercontent.com/TumeloRamaphosa/linux-studex-/$BRANCH/scripts/studex-node-bootstrap.sh | STUDEX_BRANCH=$BRANCH $extra bash' > ~/studex-bootstrap.log 2>&1 &"
   api POST "/computers/$id/bash" "$(python3 -c 'import json,sys; print(json.dumps({"command": sys.argv[1]}))' "$cmd")" >/dev/null
   echo "[$room] bootstrap started (log: ~/studex-bootstrap.log on the computer)"
   echo "[$room] room Computer setting: orgo:$id"
