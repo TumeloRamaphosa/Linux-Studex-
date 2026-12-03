@@ -306,3 +306,23 @@ _Last library update: 2026-11-27_
 | flagship | Trusted |
 | figma-3d-transforms | Trusted |
 | figma-weave-workflows | Trusted |
+
+## Changelog 2026-12-03
+
++13 catalogue entries (catalogue only — no installs; **7 Trusted**, **6 Screen first**):
+
+| Skill | Tier (catalogue) |
+|---|---|
+| building-mcp-server-on-cloudflare | Trusted |
+| building-ai-agent-on-cloudflare | Trusted |
+| sandbox-sdk | Trusted |
+| remotion | Trusted |
+| mediabunny | Trusted |
+| 3d | Trusted |
+| elevenlabs-transcribe | Trusted |
+| ci-cd-and-automation | Screen first |
+| browser-testing-with-devtools | Screen first |
+| accessibility-engineering | Screen first |
+| better-ui | Screen first |
+| better-typography | Screen first |
+| watch | Screen first |

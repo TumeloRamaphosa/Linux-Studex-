@@ -7,9 +7,16 @@ Catalogue of agent skills for Studex. **Catalogue only — nothing here installs
 - `notes/` — one markdown note per skill (YAML frontmatter)
 - `README - How to add a skill.md` — intake process
 
-Updated `2026-12-02` on branch `skills-update-2026-12-02`. Open a PR; do not merge without Agent Chief Lord approval.
+Updated `2026-12-03` on branch `skills-update-2026-12-03`. Open a PR; do not merge without Agent Chief Lord approval.
 
 Never store keys, tokens, invite links, or IPs in this tree.
+
+## Update 2026-12-03
+
+**13 skills added** (7 Trusted, 6 Screen first). Catalogue only — no installs. See `catalogue.csv`, `NEW-2026-12-03.csv` and `notes/`.
+
+- **Trusted:** building-mcp-server-on-cloudflare, building-ai-agent-on-cloudflare, sandbox-sdk, remotion, mediabunny, 3d, elevenlabs-transcribe
+- **Screen first:** ci-cd-and-automation, browser-testing-with-devtools, accessibility-engineering, better-ui, better-typography, watch
 
 ## Update 2026-12-02
 
