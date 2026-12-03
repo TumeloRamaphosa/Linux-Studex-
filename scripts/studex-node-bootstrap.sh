@@ -55,6 +55,13 @@ mkdir -p "$DEST" "$VAULT/Studex/Wiki"
 cp main.js manifest.json styles.css "$DEST/"
 log "Plugin installed in $DEST"
 
+log "Installing Studex Door (talk to this machine's agents from Claude)"
+STUDEX_VAULT="$VAULT" bash "$REPO_DIR/studex-door/install.sh"
+grep -q STUDEX_VAULT "$HOME/.bashrc" 2>/dev/null || echo "export STUDEX_VAULT=\"$VAULT\"" >> "$HOME/.bashrc"
+if [ "${OPEN_DOOR:-0}" = "1" ]; then
+  STUDEX_VAULT="$VAULT" "$HOME/.local/bin/studex" door up
+fi
+
 if [ "${WITH_OMH:-0}" = "1" ]; then
   log "Installing oh-my-hermes (Hermes Agent operating layer)"
   curl -fsSL https://omher.app/install | sh
@@ -82,7 +89,10 @@ fi
 
 cat <<EOF
 
-Done. Three steps left on this machine:
+Done. Talk to this machine's agents with: studex ask hermes "hello"  (or: studex ask all "...")
+Open the door for Claude with: studex door up    (then add the printed URL as a claude.ai connector)
+
+Three steps left on this machine:
   1. Install Herdr 0.8+ from https://herdr.dev
   2. Install Obsidian desktop from https://obsidian.md and open $VAULT as a vault
   3. In Obsidian: Settings > Community plugins > enable "Studex Mission Control",

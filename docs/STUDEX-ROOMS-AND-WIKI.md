@@ -56,6 +56,16 @@ TURNS=10 ./wiki-loop.sh sales                       # Claude Code
 AGENT="hermes chat -q" ./wiki-loop.sh markets       # Hermes
 ```
 
+## Talk to a machine's agents: Studex Door
+
+Every room computer gets the `studex` command and **Studex Door**
+([`studex-door/`](../studex-door/README.md)): `studex ask hermes "..."` or
+`studex ask all "..."` on the machine, and `studex door up` to open a secret
+HTTPS link (Cloudflare tunnel) that you add once as a claude.ai custom connector.
+Then any Claude chat can list the machine's agents, ask Hermes, OpenClaw, Vera,
+Claude Code or Codex, search the wiki, and (if turned on) run shell commands.
+Every exchange is saved to the wiki. Orgo room computers open the door during setup.
+
 ## Sales & Clients: the next build
 
 The goal: agents that sell our software factory products and look after
