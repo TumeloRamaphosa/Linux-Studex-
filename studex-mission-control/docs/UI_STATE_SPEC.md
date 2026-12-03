@@ -1,0 +1,21 @@
+# UI State Specification
+
+Primary task and starting trigger: Open **Herdr Mission Control** (`herdr-view`) or **Herdr terminal** (`herdr-terminal-view`) via left ribbon icons (`cpu`, `terminal`), Command Palette, `obsidian://herdr` URI, `.base` task board, or ```` ```herdr ```` Markdown embed.
+
+| State | Visible information | Available action | Focus/announcement | Acceptance evidence |
+|---|---|---|---|---|
+| Loading | Mission Control halftone header crown and current cached state while async socket/CLI probes complete | Spawn agent, More actions -> Refresh / Open terminal | Preserves active leaf focus and composer input without stealing editor cursor | Verified in unit tests and headless Obsidian `1.15.0` |
+| Populated | Live status dot & summary, halftone spatial pane board with hover action dock, status-railed agent command cards with multi-line composer, inline live output drawer, tactile 4-tier Vault access rail, keyboard-accessible activity log, and click-to-spawn Doctor runtime grid | Focus/attach/split/zoom/peek panes, send multi-line prompts or active note context, switch permission tiers, copy CLI/MCP config, Undo edits, click ready runtimes to spawn | WAI-ARIA roving `tabindex` + Arrow-key navigation on `tablist`/`radiogroup`, `:focus-visible` rings, `role="alert"` on blocked banners, preserved focus/drafts across live refreshes | Verified in unit suite (`fix-coordinator.test.ts`, `phase2-3-regressions.test.ts`, `ui-views.test.ts`) |
+| Empty | When `serverRunning` is `true` with `0` agents, displays halftone empty card offering one-click spawn | `Spawn agent` (`mod-cta`), `Open terminal` | Action buttons keyboard-reachable inside `.herdr-mc-empty` | Verified in unit suite |
+| Invalid input | Inline validation `Notice` when required modal fields (agent handle, branch name, target, custom CWD) or Vault Bridge paths fail validation | Edit field and resubmit (`Mod+Enter` in Spawn/Dispatch modals) or press `Esc` to close | Focus remains in active modal input | Verified in `security-hardening.test.ts` and modal guards |
+| Partial/missing data | Unknown pane statuses render neutral `unknown` badge; missing frontmatter fields in Bases default cleanly; Doctor displays `Checking...` while async PATH scan finishes | Refresh state or dispatch note manually | Labels unknowns explicitly without blocking main thread | Verified in unit suite |
+| Offline/failure | When `herdr` daemon is stopped, displays stopped empty state (never leaking fake demo agents into dispatch/spawn modals) plus `Start session` and `Open terminal`; Doctor highlights `protocolWarning` and `server.restart_needed` | `Start session`, `Open terminal`, `herdr update --handoff` guidance | Status bar shows `Herdr: idle` | Verified in unit suite |
+| Cancelled | Closing any modal or terminal leaf aborts pending spawn waits (`AbortSignal`) and kills only that leaf's `PtySession` while keeping persistent `herdr` sessions intact | Reopen modal or reattach to persistent session | Workspace returns focus to remaining active leaf | Verified in `fix-coordinator.test.ts` A9 & R3-6 |
+
+## Layout and interaction
+
+- **Light and dark themes**: Zero hardcoded `#hex` colors and zero `!important` rules in `styles.css` (enforced by `esbuild.config.mjs`). Halftone dot-matrix surfaces use pure Obsidian CSS custom properties and `color-mix()`. `buildObsidianXtermTheme()` recomputes terminal foreground, background, cursor, selection (`--text-selection`), and distinct bright ANSI colors on `css-change` using the leaf's own `ownerDocument`/`defaultView`.
+- **Narrow split panes**: `.herdr-dashboard-pane` declares `container-type: inline-size; container-name: herdr-pane;`. Below `380px`, `.herdr-mc-segmented` wraps to 2x2 and `.herdr-mc-kv` collapses cleanly to single column.
+- **Reduced motion**: `@media (prefers-reduced-motion: reduce)` disables all pulse animations and panel hover transitions.
+- **Declarative settings**: `HerdrSettingTab` renders settings via `getSettingDefinitions()`, keeps `vaultBridgeEnabled` and `vaultPermissionMode` synchronized, shares all 22 `SUPPORTED_AGENT_RUNTIMES`, and hides dependent UI-control sub-options when `allowUiControl` is off.
+- **Remaining gap**: Automated unit tests and build gates do not substitute for human screen-reader (Orca / VoiceOver / NVDA) testing or live macOS/Windows desktop verification.
