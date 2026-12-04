@@ -25,7 +25,7 @@ window.STUDEX_ARCADE_CATALOG = [
     blurb: "Pseudo-3D outrun racer. Pick Version 4 — Final for the full course.",
     license: "MIT · Jake Gordon",
     licenseHref: "games/racer/LICENSE",
-    playHref: "games/racer/index.html",
+    playHref: "games/racer/v4.final.html",
   },
   {
     id: "clumsy-bird",

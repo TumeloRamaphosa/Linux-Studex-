@@ -36,10 +36,10 @@ a.snake-link:hover {
   border: 0px solid #000080;
 }
 .snake-snakebody-alive {
-  background-image: url("src/css/images/snakeblock.png");
+  background-image: url("images/snakeblock.png");
 }
 .snake-snakebody-dead {
-  background-image: url("src/css/images/deadblock.png");
+  background-image: url("images/deadblock.png");
 }
 .snake-food-block {
   background-color: #6cfd6a;

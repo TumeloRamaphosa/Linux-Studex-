@@ -16,3 +16,33 @@ canvas {
     background-color: white;
     cursor: pointer;
 }
+
+.tetris-touch-pad {
+    display: none;
+    position: fixed;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index: 10001;
+    grid-template-columns: repeat(3, 52px);
+    grid-template-rows: repeat(3, 52px);
+    gap: 6px;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.tetris-touch-pad button {
+    padding: 0;
+    font-size: 20px;
+    color: #333;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid #999;
+    border-radius: 10px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (pointer: coarse) {
+    .tetris-touch-pad {
+        display: grid;
+    }
+}

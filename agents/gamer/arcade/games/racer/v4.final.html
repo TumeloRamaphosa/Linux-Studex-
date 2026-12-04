@@ -4,6 +4,7 @@
 <head>
   <title>Javascript Racer - v4 (final)</title>
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <link href="common.css" rel="stylesheet" type="text/css" />
   <link rel="stylesheet" href="../../arcade-frame.css">
 </head> 
@@ -66,7 +67,14 @@
   </table>
 
   <div id='instructions'>
-    <p>Use the <b>arrow keys</b> to drive the car.</p>
+    <p>Use the <b>arrow keys</b> to drive the car. On phones, use the on-screen pad.</p>
+  </div>
+
+  <div class="racer-touch-pad" id="racer-touch-pad" aria-label="Driving controls">
+    <button type="button" data-drive="left" style="grid-area: 2 / 1" aria-label="Steer left">&#9664;</button>
+    <button type="button" data-drive="faster" style="grid-area: 1 / 2" aria-label="Accelerate">&#9650;</button>
+    <button type="button" data-drive="right" style="grid-area: 2 / 3" aria-label="Steer right">&#9654;</button>
+    <button type="button" data-drive="slower" style="grid-area: 3 / 2" aria-label="Brake">&#9660;</button>
   </div>
 
   <div id="racer">
@@ -681,6 +689,56 @@
       Dom.get('currentFieldOfView').innerHTML    = Dom.get('fieldOfView').value    = fieldOfView;
       Dom.get('currentFogDensity').innerHTML     = Dom.get('fogDensity').value     = fogDensity;
     }
+
+    //=========================================================================
+    // Touch driving controls (coarse pointers / phones)
+    //=========================================================================
+
+    (function initRacerTouchPad() {
+      var pad = document.getElementById('racer-touch-pad');
+      if (!pad) {
+        return;
+      }
+
+      var driveMap = {
+        left:   { down: function() { keyLeft = true; },   up: function() { keyLeft = false; } },
+        right:  { down: function() { keyRight = true; },  up: function() { keyRight = false; } },
+        faster: { down: function() { keyFaster = true; }, up: function() { keyFaster = false; } },
+        slower: { down: function() { keySlower = true; }, up: function() { keySlower = false; } }
+      };
+
+      function bindDriveButton(button) {
+        var action = driveMap[button.getAttribute('data-drive')];
+        if (!action) {
+          return;
+        }
+        button.addEventListener('touchstart', function(event) {
+          event.preventDefault();
+          action.down();
+        }, { passive: false });
+        button.addEventListener('touchend', function(event) {
+          event.preventDefault();
+          action.up();
+        }, { passive: false });
+        button.addEventListener('touchcancel', function(event) {
+          event.preventDefault();
+          action.up();
+        }, { passive: false });
+        button.addEventListener('mousedown', function(event) {
+          event.preventDefault();
+          action.down();
+        });
+        button.addEventListener('mouseup', function(event) {
+          event.preventDefault();
+          action.up();
+        });
+        button.addEventListener('mouseleave', function() {
+          action.up();
+        });
+      }
+
+      pad.querySelectorAll('button[data-drive]').forEach(bindDriveButton);
+    })();
 
     //=========================================================================
 

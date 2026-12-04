@@ -32,7 +32,7 @@ a.snake-link:hover {
 }
 
 #snake-snakehead-alive {
-  background-image: url("src/css/images/green-head-snakeblock.png");
+  background-image: url("images/green-head-snakeblock.png");
   margin: 0px;
   padding: 0px;
   background-color: rgb(255, 232, 28);
@@ -48,12 +48,12 @@ a.snake-link:hover {
 }
 
 .snake-snakebody-alive {
-  background-image: url("src/cssss/images/snakeblock.png"),
-    url("src/css/images/snakeblock.png");
+  background-image: url("images/snakeblock.png"),
+    url("images/snakeblock.png");
 }
 .snake-snakebody-dead {
-  background-image: url("src/cssss/images/deadblock.png"),
-    url("src/css/images/deadblock.png");
+  background-image: url("images/deadblock.png"),
+    url("images/deadblock.png");
 }
 
 .snake-food-block {

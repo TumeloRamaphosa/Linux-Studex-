@@ -39,16 +39,16 @@ color: #FfFf54;
 }
 
 .snake-snakebody-alive {
-background-image: url('src/css/images/matrix-snake-block.png');
+background-image: url('images/matrix-snake-block.png');
 }
 .snake-snakebody-dead {
-background-image: url('src/css/images/deadblock.png');
+background-image: url('images/deadblock.png');
 }
 
 .snake-food-block {
   background-color: #FF0000;
   border: 0px solid #000080;
-  background-image: url("src/css/images/matrix-food-block.png");
+  background-image: url("images/matrix-food-block.png");
 }
 
 .snake-playing-field {

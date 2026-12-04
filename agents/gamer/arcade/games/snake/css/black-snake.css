@@ -42,12 +42,12 @@ a.snake-link:hover {
 }
 
 .snake-snakebody-alive {
-  background-image: url("src/cssss/images/snakeblock.png"),
-    url("src/css/images/snakeblock.png");
+  background-image: url("images/snakeblock.png"),
+    url("images/snakeblock.png");
 }
 .snake-snakebody-dead {
-  background-image: url("src/cssss/images/deadblock.png"),
-    url("src/css/images/deadblock.png");
+  background-image: url("images/deadblock.png"),
+    url("images/deadblock.png");
 }
 
 .snake-food-block {
