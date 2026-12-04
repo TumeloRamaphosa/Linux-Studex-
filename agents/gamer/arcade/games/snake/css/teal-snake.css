@@ -51,10 +51,10 @@ a.snake-link:hover {
 }
 
 .snake-snakebody-alive {
-  background-image: url("src/css/images/snakeblock.png");
+  background-image: url("images/snakeblock.png");
 }
 .snake-snakebody-dead {
-  background-image: url("src/css/images/dead-dark-snakeblock.png");
+  background-image: url("images/dead-dark-snakeblock.png");
 }
 
 .snake-food-block {

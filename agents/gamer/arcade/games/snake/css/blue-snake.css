@@ -27,7 +27,7 @@ a.snake-link:visited {
 }
 
 #snake-snakehead-alive {
-    background-image: url("src/css/images/green-head-snakeblock.png");
+    background-image: url("images/green-head-snakeblock.png");
     margin: 0px;
     padding: 0px;
     background-color: rgb(6, 104, 134);
@@ -42,11 +42,11 @@ a.snake-link:visited {
 }
 
 .snake-snakebody-alive {
-    background-image: url("src/css/images/snakeblock.png");
+    background-image: url("images/snakeblock.png");
 }
 
 .snake-snakebody-dead {
-    background-image: url("src/css/images/deadblock.png");
+    background-image: url("images/deadblock.png");
 }
 
 .snake-food-block {
