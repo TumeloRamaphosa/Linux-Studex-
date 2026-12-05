@@ -7,9 +7,15 @@ Catalogue of agent skills for Studex. **Catalogue only — nothing here installs
 - `notes/` — one markdown note per skill (YAML frontmatter)
 - `README - How to add a skill.md` — intake process
 
-Updated `2026-12-04` on branch `skills-update-2026-12-04`. Open a PR; do not merge without Agent Chief Lord approval.
+Updated `2026-12-05` on branch `skills-update-2026-12-05`. Open a PR; do not merge without Agent Chief Lord approval.
 
 Never store keys, tokens, invite links, or IPs in this tree.
+
+## Update 2026-12-05
+
+**8 skills added** (all Screen first). Catalogue only — no installs. Source: [elevenlabs/skills](https://github.com/elevenlabs/skills) (MIT, 609 stars, last push 2026-12-04). See `catalogue.csv`, `NEW-2026-12-05.csv` and `notes/`. Third-party voice vendor — needs ElevenLabs API key at use time; never store keys in this library. Robusca review required before any install.
+
+- **Screen first:** elevenlabs-text-to-speech, elevenlabs-sound-effects, elevenlabs-dubbing, elevenlabs-voice-changer, elevenlabs-voice-isolator, elevenlabs-speech-engine, elevenlabs-migration, elevenlabs-setup-api-key
 
 ## Update 2026-12-04
 
