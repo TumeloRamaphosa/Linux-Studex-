@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>First Brain — Genesis · Brain Chamber</title>
+  <link rel="icon" href="../arcade/assets/stud-bot-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/genesis.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js",
+      "three/addons/": "./vendor/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="chamber-canvas" aria-hidden="true"></canvas>
+
+  <header class="top-bar">
+    <a class="brand" href="../arcade/">
+      <img src="../arcade/assets/stud-bot-mark.svg" width="32" height="32" alt="">
+      <span>First Brain — Genesis</span>
+    </a>
+    <p id="company-tag" class="company-tag">Loading chamber…</p>
+  </header>
+
+  <section id="entry-gate" class="gate overlay">
+    <h1>Brain Chamber</h1>
+    <p class="lede">Walk into the intelligence centre. WASD to move, mouse to look. Space toggles gentle fly. Tap the pad on mobile to look.</p>
+    <label class="consent">
+      <input id="consent-record" type="checkbox">
+      I consent to recording answers in this browser (localStorage only). Required to persist between visits.
+    </label>
+    <div class="gate-actions">
+      <button id="btn-enter" type="button" class="btn primary">Enter chamber</button>
+      <button id="btn-skip-entry" type="button" class="btn ghost">Skip walk (keyboard-free)</button>
+    </div>
+    <p class="fine">Synthetic demo chamber · offline · no external APIs</p>
+  </section>
+
+  <div id="hud" class="hud hidden">
+    <div class="agent-bubble">
+      <span class="agent-name">Synapse</span>
+      <p id="agent-line">…</p>
+    </div>
+    <div class="composer">
+      <button id="btn-mic" type="button" class="btn icon" title="Voice input">Mic</button>
+      <input id="user-input" type="text" autocomplete="off" placeholder="Type your answer…" aria-label="Your answer">
+      <button id="btn-send" type="button" class="btn primary">Send</button>
+      <button id="btn-pause" type="button" class="btn">Pause</button>
+      <button id="btn-review" type="button" class="btn ghost hidden">Review</button>
+    </div>
+    <nav class="chapters-wrap">
+      <h2>Chapters</h2>
+      <div id="chapter-list" class="chapter-list"></div>
+    </nav>
+    <div id="snippet-panels" class="snippet-rail" aria-live="polite"></div>
+  </div>
+
+  <div id="touch-pad" class="touch-pad" aria-hidden="true"></div>
+
+  <section id="review-panel" class="review overlay hidden">
+    <div class="review-card">
+      <h2>What the brain learned</h2>
+      <p>Edit snippets, strike sections, then approve to export Obsidian Markdown and a JSON graph.</p>
+      <ul id="review-list" class="review-list"></ul>
+      <div class="review-actions">
+        <button id="btn-approve" type="button" class="btn primary">Approve profile</button>
+        <button id="btn-export-md" type="button" class="btn">Export Markdown</button>
+        <button id="btn-export-json" type="button" class="btn">Export JSON graph</button>
+        <button id="btn-clear" type="button" class="btn danger">Clear local data</button>
+        <button type="button" class="btn ghost" onclick="document.getElementById('review-panel').classList.add('hidden')">Back</button>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

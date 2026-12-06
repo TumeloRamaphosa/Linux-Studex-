@@ -1,6 +1,15 @@
 /** Stud-Bot gaming hub catalog — single source for filters and future titles */
 window.STUDEX_ARCADE_CATALOG = [
   {
+    id: "genesis",
+    title: "First Brain — Genesis",
+    era: "new",
+    blurb: "3D Brain Chamber — voice discovery interview, growing neural graph, local export (synthetic RoboNoir demo).",
+    license: "Studex prototype · MIT Three.js",
+    licenseHref: "../genesis/README.md",
+    playHref: "../genesis/",
+  },
+  {
     id: "snake",
     title: "JavaScript Snake",
     era: "retro",
