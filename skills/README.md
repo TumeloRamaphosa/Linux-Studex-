@@ -7,9 +7,15 @@ Catalogue of agent skills for Studex. **Catalogue only — nothing here installs
 - `notes/` — one markdown note per skill (YAML frontmatter)
 - `README - How to add a skill.md` — intake process
 
-Updated `2026-12-05` on branch `skills-update-2026-12-05`. Open a PR; do not merge without Agent Chief Lord approval.
+Updated `2026-12-06` on branch `skills-update-2026-12-06`. Open a PR; do not merge without Agent Chief Lord approval.
 
 Never store keys, tokens, invite links, or IPs in this tree.
+
+## Update 2026-12-06
+
+**11 skills added** (all Screen first). Catalogue only — no installs. Sources: obra/superpowers (7), mattpocock/skills (2), uizze/uizze (2). See `catalogue.csv`, `NEW-2026-12-06.csv` and `notes/`.
+
+- **Screen first:** receiving-code-review, dispatching-parallel-agents, finishing-a-development-branch, using-git-worktrees, using-superpowers, writing-skills, diagnosing-superpowers, implement-spec, prototype, uizze-ui, anti-ui-slop
 
 ## Update 2026-12-05
 
