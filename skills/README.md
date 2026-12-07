@@ -7,9 +7,15 @@ Catalogue of agent skills for Studex. **Catalogue only — nothing here installs
 - `notes/` — one markdown note per skill (YAML frontmatter)
 - `README - How to add a skill.md` — intake process
 
-Updated `2026-12-06` on branch `skills-update-2026-12-06`. Open a PR; do not merge without Agent Chief Lord approval.
+Updated `2026-12-07` on branch `skills-update-2026-12-07`. Open a PR; do not merge without Agent Chief Lord approval.
 
 Never store keys, tokens, invite links, or IPs in this tree.
+
+## Update 2026-12-07
+
+**8 skills added** (all Screen first). Catalogue only — no installs. Sources: emilkowalski/skills (6), heygen-com/hyperframes (1), mattpocock/skills (1). See `catalogue.csv`, `NEW-2026-12-07.csv` and `notes/`.
+
+- **Screen first:** break-ui, fix-layout-shift, pick-ui-library, improve-animations, gestures, choreograph, figma, retro
 
 ## Update 2026-12-06
 
