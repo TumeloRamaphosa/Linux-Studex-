@@ -1,0 +1,56 @@
+node_modules/
+main.js
+main.js.map
+*.tsbuildinfo
+__pycache__/
+*.pyc
+.env
+.env.*
+.directory
+.DS_Store
+
+# Local development vault state (this folder doubles as a test vault)
+/.obsidian/
+/.trash/
+demo-vault/.obsidian/plugins/
+demo-vault/.obsidian/workspace*.json
+demo-vault/.trash/
+
+# Internal build-process records (kept locally, not published)
+AGENTS.md
+CREATOR_RECEIPT.json
+creator-brief.json
+docs/SESSION_HANDOFF.md
+docs/CHANGE_REQUEST.md
+
+# Local agent work records and live test notes (never published)
+/.agent/
+/Crew Test/
+/Images/
+/Live Demo/
+/Untitled.base
+
+# This repo is also a live Obsidian vault used for demos and testing. Only the project
+# folders and files below are part of the plugin; any other note, canvas, drawing or
+# folder created at the root while using the vault stays local.
+/*/
+!/.github/
+!/assets/
+!/demo-vault/
+!/docs/
+!/scripts/
+!/src/
+!/tests/
+/*.md
+!/CHANGELOG.md
+!/CONTRIBUTING.md
+!/README.md
+!/THIRD_PARTY_NOTICES.md
+/*.canvas
+/*.base
+/*.png
+/*.jpg
+/*.jpeg
+/*.gif
+/*.webp
+/*.pdf

@@ -1,0 +1,7 @@
+inbox/*
+!inbox/links.txt
+drafts/
+verified/
+approve/
+board.log
+ledger.csv

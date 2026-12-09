@@ -97,6 +97,21 @@ The five call shapes:
 
 > **Note:** no endpoint has authentication. Do not expose port 4000 publicly.
 
+## Company Rooms & LLM Wiki
+
+**Studex Mission Control** ([`studex-mission-control/`](studex-mission-control/)) is our Obsidian
+front end: one room per company, each with its own computer (local, Orgo, or our own Linux
+machines), and an LLM wiki the agents keep current with a keep-or-revert research loop.
+Setup and the Sales & Clients plan: **[`docs/STUDEX-ROOMS-AND-WIKI.md`](docs/STUDEX-ROOMS-AND-WIKI.md)**.
+
+```bash
+./scripts/studex-node-bootstrap.sh        # turn a Linux machine into a room computer
+./scripts/orgo-room-computers.sh sales    # give a room its own Orgo computer
+TURNS=5 ./scripts/wiki-loop.sh sales      # headless wiki research loop (run from the vault)
+studex ask all "status?"                  # talk to this machine's agents; 'studex door up' opens it to Claude
+bash crew/run.sh "goal"                    # 4-seat research crew: scouts, writer, cross-vendor verifier, budget caps
+```
+
 ## Studex Arcade
 
 **Gamer** (Head of Studex Arcade) owns the **Stud-Bot gaming hub** at [`agents/gamer/arcade/`](agents/gamer/arcade/) — retro and new browser games with an **All / Retro / New** library. Open from the dashboard Integrations grid or `python3 -m http.server` → `/agents/gamer/arcade/`.

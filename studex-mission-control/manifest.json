@@ -1,0 +1,10 @@
+{
+  "id": "studex-mission-control",
+  "name": "Studex Mission Control",
+  "version": "0.3.2-studex.1",
+  "minAppVersion": "1.14.4",
+  "description": "Studex fork of Herdr Mission Control: company rooms, each with its own computer, and an LLM wiki the agents keep current.",
+  "author": "Studex Group (fork of Herdr Mission Control by Daniel Agrici)",
+  "authorUrl": "https://github.com/TumeloRamaphosa/linux-studex-",
+  "isDesktopOnly": true
+}

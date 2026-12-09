@@ -1,0 +1,16 @@
+{
+  "budget": {
+    "max_tasks": 16,
+    "max_retries": 2,
+    "max_usd": 2.0,
+    "max_lanes": 3,
+    "timeout_seconds": 600
+  },
+  "seats": {
+    "chief":    { "provider": "anthropic", "cmd": ["claude", "-p", "{prompt}"], "usd_per_1k_chars": 0.004 },
+    "scout":    { "provider": "anthropic", "cmd": ["claude", "-p", "{prompt}"], "usd_per_1k_chars": 0.001 },
+    "writer":   { "provider": "anthropic", "cmd": ["claude", "-p", "{prompt}"], "usd_per_1k_chars": 0.001 },
+    "verifier": { "provider": "hermes",    "cmd": ["hermes", "chat", "--query-file", "-", "--quiet"], "stdin": true, "usd_per_1k_chars": 0.0005 }
+  },
+  "notify": { "cmd": [], "stdin": true }
+}

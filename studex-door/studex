@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# studex: the VM command. Talk to this machine's agents and open the door for Claude.
+#   studex agents | status
+#   studex ask <agent|all> "message"
+#   studex door up      start the MCP server and a Cloudflare tunnel, print the connector URL
+#   studex door url     print the connector URL again
+#   studex door down    stop both
+set -euo pipefail
+HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+DOOR_HOME="${STUDEX_DOOR_HOME:-$HOME/.studex-door}"
+PORT="${STUDEX_DOOR_PORT:-8765}"
+PY="$DOOR_HOME/venv/bin/python"; [ -x "$PY" ] || PY=python3
+mkdir -p "$DOOR_HOME"
+
+door_url() {
+  local base; base="$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$DOOR_HOME/tunnel.log" 2>/dev/null | tail -1 || true)"
+  [ -n "${STUDEX_DOOR_PUBLIC_URL:-}" ] && base="${STUDEX_DOOR_PUBLIC_URL%/}"
+  [ -n "$base" ] || return 1
+  echo "$base$("$PY" "$HERE/studex_door.py" path)"
+}
+
+stop_pid() { [ -f "$1" ] && kill "$(cat "$1")" 2>/dev/null || true; rm -f "$1"; }
+
+case "${1:-}" in
+  door)
+    case "${2:-}" in
+      up)
+        stop_pid "$DOOR_HOME/server.pid"; stop_pid "$DOOR_HOME/tunnel.pid"
+        nohup "$PY" "$HERE/studex_door.py" serve --port "$PORT" > "$DOOR_HOME/server.log" 2>&1 &
+        echo $! > "$DOOR_HOME/server.pid"
+        if [ -z "${STUDEX_DOOR_PUBLIC_URL:-}" ]; then
+          command -v cloudflared >/dev/null || { echo "cloudflared not installed (run studex-door/install.sh)"; exit 1; }
+          : > "$DOOR_HOME/tunnel.log"
+          nohup cloudflared tunnel --no-autoupdate --url "http://127.0.0.1:$PORT" > "$DOOR_HOME/tunnel.log" 2>&1 &
+          echo $! > "$DOOR_HOME/tunnel.pid"
+          for _ in $(seq 1 30); do door_url >/dev/null && break; sleep 1; done
+        fi
+        url="$(door_url)" || { echo "Tunnel did not start; see $DOOR_HOME/tunnel.log"; exit 1; }
+        echo "$url" > "$DOOR_HOME/url"; chmod 600 "$DOOR_HOME/url"
+        cat <<MSG
+Studex Door is open on $(hostname).
+Add this as a custom connector in claude.ai (Settings > Connectors > Add custom connector):
+
+  $url
+
+Keep the URL private: it is the key. Shell tool: ${STUDEX_DOOR_ALLOW_SHELL:-0} (1 = on).
+A quick tunnel gets a new URL each time; set STUDEX_DOOR_PUBLIC_URL with a named tunnel for a fixed one.
+MSG
+        ;;
+      url) door_url || { echo "Door is not open. Run: studex door up"; exit 1; } ;;
+      down) stop_pid "$DOOR_HOME/server.pid"; stop_pid "$DOOR_HOME/tunnel.pid"; rm -f "$DOOR_HOME/url"; echo "Door closed." ;;
+      *) echo "Usage: studex door up|url|down"; exit 2 ;;
+    esac
+    ;;
+  ""|-h|--help) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) exec "$PY" "$HERE/studex_door.py" "$@" ;;
+esac
