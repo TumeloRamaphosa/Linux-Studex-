@@ -109,6 +109,7 @@ Setup and the Sales & Clients plan: **[`docs/STUDEX-ROOMS-AND-WIKI.md`](docs/STU
 ./scripts/orgo-room-computers.sh sales    # give a room its own Orgo computer
 TURNS=5 ./scripts/wiki-loop.sh sales      # headless wiki research loop (run from the vault)
 studex ask all "status?"                  # talk to this machine's agents; 'studex door up' opens it to Claude
+bash crew/run.sh "goal"                    # 4-seat research crew: scouts, writer, cross-vendor verifier, budget caps
 ```
 
 ## Studex Arcade

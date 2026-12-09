@@ -128,6 +128,7 @@ def ask(agent: str, message: str, timeout: int = 600) -> str:
         proc = subprocess.run(
             cmd,
             input=message if stdin else None,
+            stdin=None if stdin else subprocess.DEVNULL,
             capture_output=True,
             text=True,
             timeout=timeout,
@@ -156,7 +157,7 @@ def run_shell(command: str, timeout: int = 120) -> str:
     if os.environ.get("STUDEX_DOOR_ALLOW_SHELL") != "1":
         return "Shell is off on this machine. Start the door with STUDEX_DOOR_ALLOW_SHELL=1 to allow it."
     try:
-        proc = subprocess.run(["bash", "-lc", command], capture_output=True, text=True, timeout=timeout)
+        proc = subprocess.run(["bash", "-lc", command], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
         return f"Command did not finish within {timeout} seconds."
     out = proc.stdout + (("\n" + proc.stderr) if proc.stderr else "")
