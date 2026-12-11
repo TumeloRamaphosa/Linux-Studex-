@@ -1,0 +1,363 @@
+{
+  "name": "StudBot: order to Hermes VM (TEMPLATE)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "studbot-shopify-orders",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "Shopify orders/paid Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "studbot-shopify-orders-placeholder"
+    },
+    {
+      "parameters": {},
+      "id": "a1b2c3d4-0001-4000-8000-000000000002",
+      "name": "Manual Bank Payment Confirm",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 520]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// TEMPLATE: verify Shopify HMAC using ${SHOPIFY_WEBHOOK_SECRET} from host env.\n// Compare header X-Shopify-Hmac-Sha256 to base64(HMAC-SHA256(rawBody, secret)).\n// On manual branch, require fields: clientSlug, orderId, paymentReference.\nconst items = $input.all();\nreturn items.map(item => ({\n  json: {\n    ...item.json,\n    source: item.json.headers ? 'shopify' : 'bank_manual',\n    clientSlug: item.json.clientSlug || item.json.body?.client_slug || 'REPLACE_CLIENT_SLUG',\n    orderId: item.json.orderId || item.json.body?.id || 'REPLACE_ORDER_ID',\n    hmacVerified: false,\n    _note: 'Implement HMAC before production; set hmacVerified true only when valid'\n  }\n}));"
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000003",
+      "name": "Validate HMAC or Manual Fields",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 400]
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "create",
+        "databaseId": {
+          "__rl": true,
+          "value": "${NOTION_DEPLOYMENTS_DB_ID}",
+          "mode": "id"
+        },
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Name|title",
+              "title": "={{ $json.clientSlug }}"
+            },
+            {
+              "key": "Status|select",
+              "selectValue": "pending_approval"
+            },
+            {
+              "key": "Order ID|rich_text",
+              "textContent": "={{ $json.orderId }}"
+            }
+          ]
+        }
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000004",
+      "name": "Notion Create Deployment Row",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [720, 320],
+      "credentials": {
+        "notionApi": {
+          "id": "PLACEHOLDER_NOTION_CREDENTIAL_ID",
+          "name": "PLACEHOLDER_Notion_API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "command": "=# TEMPLATE: write ${OBSIDIAN_VAULT_REPO}/Deployments/{{ $json.clientSlug }}.md and git commit\n# Use mesh runner SSH + deploy key from secret manager — do not embed keys here.\necho 'Deployment pending for {{ $json.clientSlug }}' > /tmp/deploy-note-placeholder.md"
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000005",
+      "name": "Obsidian Vault Note Placeholder",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [720, 480]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=${INTERNAL_NOTIFY_URL}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"event\": \"deployment_pending_approval\",\n  \"clientSlug\": \"{{ $('Validate HMAC or Manual Fields').item.json.clientSlug }}\",\n  \"orderId\": \"{{ $('Validate HMAC or Manual Fields').item.json.orderId }}\",\n  \"notionPageId\": \"{{ $('Notion Create Deployment Row').item.json.id }}\"\n}",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000006",
+      "name": "Notify Founder",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [960, 400],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "PLACEHOLDER_NOTIFY_CREDENTIAL_ID",
+          "name": "PLACEHOLDER_Internal_Notify"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resume": "webhook",
+        "options": {
+          "webhookSuffix": "studbot-founder-approval"
+        }
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000007",
+      "name": "Wait Founder Approval",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [1200, 400]
+    },
+    {
+      "parameters": {
+        "command": "=bvm partition {{ $('Validate HMAC or Manual Fields').item.json.clientSlug }} --company studbot --dry-run"
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000008",
+      "name": "bvm Dry Run",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [1440, 320]
+    },
+    {
+      "parameters": {
+        "command": "=bvm partition {{ $('Validate HMAC or Manual Fields').item.json.clientSlug }} --company studbot"
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000009",
+      "name": "bvm Live",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [1440, 480]
+    },
+    {
+      "parameters": {
+        "url": "=https://${HERMES_HEALTH_HOST_TEMPLATE}/health",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000010",
+      "name": "Hermes Health Check",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1680, 400]
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "update",
+        "pageId": {
+          "__rl": true,
+          "value": "={{ $('Notion Create Deployment Row').item.json.id }}",
+          "mode": "id"
+        },
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Status|select",
+              "selectValue": "deployed"
+            }
+          ]
+        }
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000011",
+      "name": "Notion Update Deployed",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [1920, 400],
+      "credentials": {
+        "notionApi": {
+          "id": "PLACEHOLDER_NOTION_CREDENTIAL_ID",
+          "name": "PLACEHOLDER_Notion_API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "=Welcome to StudBot — {{ $('Validate HMAC or Manual Fields').item.json.clientSlug }}",
+        "message": "=TEMPLATE: Hermes gateway ready on private mesh. Founder must review and send.\n\nOrder: {{ $('Validate HMAC or Manual Fields').item.json.orderId }}\n",
+        "options": {
+          "send": false
+        }
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000012",
+      "name": "Draft Welcome Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [2160, 400],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PLACEHOLDER_GMAIL_CREDENTIAL_ID",
+          "name": "PLACEHOLDER_Email_Draft"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## TEMPLATE ONLY\n- inactive by default\n- configure credentials on mesh n8n\n- founder must approve before bvm Live\n- see deploy/n8n/README.md",
+        "height": 220,
+        "width": 360
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000013",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [200, 80]
+    }
+  ],
+  "connections": {
+    "Shopify orders/paid Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate HMAC or Manual Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Bank Payment Confirm": {
+      "main": [
+        [
+          {
+            "node": "Validate HMAC or Manual Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate HMAC or Manual Fields": {
+      "main": [
+        [
+          {
+            "node": "Notion Create Deployment Row",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Obsidian Vault Note Placeholder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion Create Deployment Row": {
+      "main": [
+        [
+          {
+            "node": "Notify Founder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obsidian Vault Note Placeholder": {
+      "main": [
+        [
+          {
+            "node": "Notify Founder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Founder": {
+      "main": [
+        [
+          {
+            "node": "Wait Founder Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait Founder Approval": {
+      "main": [
+        [
+          {
+            "node": "bvm Dry Run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "bvm Dry Run": {
+      "main": [
+        [
+          {
+            "node": "bvm Live",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "bvm Live": {
+      "main": [
+        [
+          {
+            "node": "Hermes Health Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hermes Health Check": {
+      "main": [
+        [
+          {
+            "node": "Notion Update Deployed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion Update Deployed": {
+      "main": [
+        [
+          {
+            "node": "Draft Welcome Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "template-studbot-v1",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "description": "StudBot client: Shopify paid or bank confirm → Notion/Obsidian → founder wait → bvm → Hermes → draft email. Import only; requires founder approval to activate."
+  },
+  "tags": [
+    {
+      "name": "studbot-template"
+    },
+    {
+      "name": "inactive-default"
+    }
+  ]
+}
