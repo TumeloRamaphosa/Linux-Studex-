@@ -7,9 +7,16 @@ Catalogue of agent skills for Studex. **Catalogue only — nothing here installs
 - `notes/` — one markdown note per skill (YAML frontmatter)
 - `README - How to add a skill.md` — intake process
 
-Updated `2026-12-07` on branch `skills-update-2026-12-07`. Open a PR; do not merge without Agent Chief Lord approval.
+Updated `2026-12-11` on branch `skills-update-2026-12-11`. Open a PR; do not merge without Agent Chief Lord approval.
 
 Never store keys, tokens, invite links, or IPs in this tree.
+
+## Update 2026-12-11
+
+**12 skills added** (3 Trusted, 9 Screen first). Catalogue only — no installs. Notion Skills page unchanged since 2026-11-06. Sources: emilkowalski/skills (7), vercel-labs/agent-browser (3), greensock/gsap-skills (1), mattpocock/skills (1). See `catalogue.csv`, `NEW-2026-12-11.csv` and `notes/`.
+
+- **Trusted:** gsap-frameworks, core, dogfood
+- **Screen first:** interrupt-ui, find-animation-opportunities, remove-animations, mobile-native, ask-sonner, animate-expo, animation-vocabulary, vercel, wizard
 
 ## Update 2026-12-07
 
