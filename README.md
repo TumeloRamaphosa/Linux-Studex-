@@ -32,6 +32,10 @@ A multi-VM agent platform running on QEMU/UTM with pixel-agent dashboard, tmux c
 
 Total: 130GB disk, 28GB RAM, 14 VMs
 
+## Deployment
+
+Production provisioning (GCP VMs via `bvm`, private mesh hosts, n8n automation templates, and founder approval gates) is documented in **[`deploy/README.md`](deploy/README.md)**. That folder is docs and importable workflow templates only—nothing in it deploys infrastructure by itself.
+
 ## Quick Start
 
 ```bash
