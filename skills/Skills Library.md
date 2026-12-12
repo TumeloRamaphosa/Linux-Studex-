@@ -326,3 +326,12 @@ _Last library update: 2026-11-27_
 | better-ui | Screen first |
 | better-typography | Screen first |
 | watch | Screen first |
+
+## Changelog 2026-12-12
+
++2 catalogue entries (catalogue only — no installs; **Trusted** vendor skills):
+
+| Skill | Tier (catalogue) |
+|---|---|
+| programmable-flow-protection | Trusted |
+| figma-add-prototyping | Trusted |
