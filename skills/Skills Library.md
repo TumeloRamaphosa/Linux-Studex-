@@ -335,3 +335,13 @@ _Last library update: 2026-11-27_
 |---|---|
 | programmable-flow-protection | Trusted |
 | figma-add-prototyping | Trusted |
+
+## Changelog 2026-12-13
+
++3 skills (3 Screen first, 0 Trusted): gsap-frameworks, grilling, wizard. Catalogue only — no installs.
+
+| Skill | Tier (catalogue) |
+|---|---|
+| gsap-frameworks | Screen first |
+| grilling | Screen first |
+| wizard | Screen first |
