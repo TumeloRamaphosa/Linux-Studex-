@@ -345,3 +345,16 @@ _Last library update: 2026-11-27_
 | gsap-frameworks | Screen first |
 | grilling | Screen first |
 | wizard | Screen first |
+
+## Changelog 2026-12-14
+
++6 skills (6 Screen first, 0 Trusted): threejs-fundamentals, threejs-react-three-fiber, skill-security, ci-cd-security, design-mobile-apps, to-questionnaire. Catalogue only — no installs.
+
+| Skill | Tier (catalogue) |
+|---|---|
+| threejs-fundamentals | Screen first |
+| threejs-react-three-fiber | Screen first |
+| skill-security | Screen first |
+| ci-cd-security | Screen first |
+| design-mobile-apps | Screen first |
+| to-questionnaire | Screen first |
