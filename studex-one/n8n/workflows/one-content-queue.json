@@ -1,0 +1,128 @@
+{
+  "name": "Studex One: weekly content plan to approval queue",
+  "nodes": [
+    {
+      "id": "6c4901b6-c4f0-57b6-850e-d2476d0841d4",
+      "name": "Saturday 18:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        200
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 18 * * 6"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "5fc4313c-f95f-5971-8f37-ab22c67ef42c",
+      "name": "Fetch marketing view",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        200
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.STUDEX_ONE_URL }}/api/one/departments/marketing?division=all",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "3a132188-de46-5279-8da9-a82e8d4b7cfd",
+      "name": "Draft week plan",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        200
+      ],
+      "parameters": {
+        "jsCode": "const v = $input.first().json;\nreturn [{ json: { action: 'publish', target: `Week plan (${v.metrics.length} metrics reviewed)`, requestedBy: 'bloop' } }];"
+      }
+    },
+    {
+      "id": "b05d605a-32db-5042-8d59-85a3e6bb16e9",
+      "name": "Ask founder to approve publishing",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.STUDEX_ONE_URL }}/api/one/approvals",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Saturday 18:00": {
+      "main": [
+        [
+          {
+            "node": "Fetch marketing view",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch marketing view": {
+      "main": [
+        [
+          {
+            "node": "Draft week plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft week plan": {
+      "main": [
+        [
+          {
+            "node": "Ask founder to approve publishing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Johannesburg",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "studex-one"
+    },
+    {
+      "name": "marketing"
+    }
+  ]
+}

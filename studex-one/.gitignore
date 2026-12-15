@@ -1,0 +1,4 @@
+# Private source snapshots carry internal task titles, machine names and client names.
+data/private/*
+!data/private/README.md
+logs/

@@ -1,0 +1,205 @@
+{
+  "retrievedAt": "2026-12-15T06:05:00Z",
+  "sources": {
+    "factoryBoard": "Notion: Studex Command Centre / Factory Board (collection 20475202-1bc4-4aaf-843e-c189a47a1cda)",
+    "businesses": "Notion: Studex Command Centre / Businesses (collection 7da40496-5287-4928-a12c-8e9b938c2b06)",
+    "agentDashboard": "Notion: Studex Command Centre / Agent Dashboard (collection 7fc0baf6-8f2e-42e6-92ee-0eae4e0308a6)",
+    "vmRegistry": "Notion: Studex Command Centre / Studex VM Registry (collection 41b3ef07-3992-811a-bfd7-000beaa61ec9)",
+    "mechs": "Notion: Mech Hangar / Mechs (collection 4203ef07-3992-8186-9ce1-000bad23d8ea)"
+  },
+  "note": "Counts only. Built from the private snapshot by bin/build-public-snapshot.mjs. No task titles, machine names, client names or amounts.",
+  "factoryBoard": {
+    "group": {
+      "total": 25,
+      "byStage": {
+        "Intake": 19,
+        "Awaiting Chief Lord": 5,
+        "Blocked": 1
+      },
+      "byGate": {
+        "Security": 7,
+        "None": 15,
+        "Compliance / KYC": 3
+      },
+      "byPriority": {
+        "High": 10,
+        "Urgent": 7,
+        "Normal": 8
+      },
+      "withEvidence": 0
+    },
+    "byDivision": {
+      "group": {
+        "total": 24,
+        "byStage": {
+          "Intake": 18,
+          "Awaiting Chief Lord": 5,
+          "Blocked": 1
+        },
+        "byGate": {
+          "Security": 6,
+          "None": 15,
+          "Compliance / KYC": 3
+        },
+        "byPriority": {
+          "High": 9,
+          "Urgent": 7,
+          "Normal": 8
+        },
+        "withEvidence": 0
+      },
+      "super-agents": {
+        "total": 1,
+        "byStage": {
+          "Intake": 1
+        },
+        "byGate": {
+          "Security": 1
+        },
+        "byPriority": {
+          "High": 1
+        },
+        "withEvidence": 0
+      }
+    }
+  },
+  "vmRegistry": {
+    "group": {
+      "total": 24,
+      "byStatus": {
+        "Unverified": 22,
+        "Frozen": 2
+      },
+      "byProvider": {
+        "Own hardware": 11,
+        "Orgo": 10,
+        "OpenClaw host": 1,
+        "Google Cloud": 2
+      },
+      "byType": {
+        "Local VM": 2,
+        "Physical machine": 9,
+        "Cloud VM": 13
+      },
+      "spendProposals": 1
+    },
+    "byDivision": {
+      "group": {
+        "total": 18,
+        "byStatus": {
+          "Unverified": 17,
+          "Frozen": 1
+        },
+        "byProvider": {
+          "Own hardware": 11,
+          "Orgo": 5,
+          "OpenClaw host": 1,
+          "Google Cloud": 1
+        },
+        "byType": {
+          "Local VM": 2,
+          "Physical machine": 9,
+          "Cloud VM": 7
+        },
+        "spendProposals": 0
+      },
+      "global-markets": {
+        "total": 1,
+        "byStatus": {
+          "Unverified": 1
+        },
+        "byProvider": {
+          "Orgo": 1
+        },
+        "byType": {
+          "Cloud VM": 1
+        },
+        "spendProposals": 0
+      },
+      "meat": {
+        "total": 1,
+        "byStatus": {
+          "Unverified": 1
+        },
+        "byProvider": {
+          "Orgo": 1
+        },
+        "byType": {
+          "Cloud VM": 1
+        },
+        "spendProposals": 0
+      },
+      "super-agents": {
+        "total": 4,
+        "byStatus": {
+          "Frozen": 1,
+          "Unverified": 3
+        },
+        "byProvider": {
+          "Google Cloud": 1,
+          "Orgo": 3
+        },
+        "byType": {
+          "Cloud VM": 4
+        },
+        "spendProposals": 1
+      }
+    }
+  },
+  "mechs": {
+    "group": {
+      "total": 8,
+      "byStatus": {
+        "Draft": 2,
+        "Pending KYC": 4,
+        "Ready to deploy": 2
+      },
+      "byKind": {
+        "internal": 3,
+        "client": 5
+      }
+    },
+    "byDivision": {
+      "group": {
+        "total": 6,
+        "byStatus": {
+          "Draft": 1,
+          "Pending KYC": 4,
+          "Ready to deploy": 1
+        },
+        "byKind": {
+          "internal": 1,
+          "client": 5
+        }
+      },
+      "global-markets": {
+        "total": 1,
+        "byStatus": {
+          "Ready to deploy": 1
+        },
+        "byKind": {
+          "internal": 1
+        }
+      },
+      "meat": {
+        "total": 1,
+        "byStatus": {
+          "Draft": 1
+        },
+        "byKind": {
+          "internal": 1
+        }
+      }
+    }
+  },
+  "agentDashboard": {
+    "total": 15,
+    "byDataSource": {
+      "Not wired": 15
+    }
+  },
+  "businesses": {
+    "total": 9,
+    "ceoNamed": 0
+  }
+}

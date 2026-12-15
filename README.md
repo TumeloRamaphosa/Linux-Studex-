@@ -54,6 +54,10 @@ tmux new-session -s linux-studex -n main \; \
 ./scripts/orbit.sh --status
 ```
 
+## Studex One — Departmental Command Centre
+
+Eight department dashboards with a division selector, source-labelled metrics, release gates and an n8n workflow library: **[`studex-one/`](studex-one/README.md)** · docs in **[`docs/studex-one/`](docs/studex-one/README.md)**.
+
 ## Calling Agents
 
 The full API reference lives in **[`docs/AGENT-CALLING.md`](docs/AGENT-CALLING.md)** —

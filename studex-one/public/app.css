@@ -1,0 +1,182 @@
+/* Studex One design system. Tokens are documented in docs/studex-one/DESIGN-SYSTEM.md. */
+:root {
+  --bg-0: #0a0a0b;          /* matte black: page */
+  --bg-1: #121214;          /* charcoal: panels */
+  --bg-2: #1a1a1d;          /* charcoal raised: cards */
+  --bg-3: #242428;          /* hover / inputs */
+  --line: #2c2c31;
+  --line-strong: #3a3a40;
+  --text-0: #f5f5f2;        /* high-contrast white */
+  --text-1: #c9c9c4;
+  --text-2: #8d8d88;
+  --accent: #e8661c;        /* burnt orange */
+  --accent-deep: #cc5500;
+  --accent-soft: rgba(232, 102, 28, 0.14);
+  --good: #7bc47f;
+  --warn: #f0b429;
+  --bad: #ef5d50;
+  --live: #4fa3ff;
+  --derived: #b8b2a7;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --gap: 14px;
+  --font: "Inter", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+  --rail: 236px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg-0); color: var(--text-0); font: 14px/1.45 var(--font); }
+body { min-height: 100vh; -webkit-font-smoothing: antialiased; }
+button, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ── Shell ─────────────────────────────────────────────── */
+.app { display: grid; grid-template-columns: var(--rail) 1fr; grid-template-rows: auto 1fr; min-height: 100vh; }
+.topbar { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--bg-0); position: sticky; top: 0; z-index: 5; }
+.brand { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+.brand b { font-weight: 800; letter-spacing: .18em; font-size: 15px; }
+.brand b span { color: var(--accent); }
+.brand small { color: var(--text-2); font-size: 12px; letter-spacing: .04em; }
+.topbar .spacer { flex: 1; }
+.division { display: flex; align-items: center; gap: 8px; }
+.division label { color: var(--text-2); font-size: 12px; }
+.division select { background: var(--bg-2); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 6px 30px 6px 10px; appearance: none; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%);
+  background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+.legend { display: flex; gap: 6px; flex-wrap: wrap; }
+.clock { font: 12px var(--mono); color: var(--text-2); }
+
+.rail { border-right: 1px solid var(--line); padding: 12px 10px; display: flex; flex-direction: column; gap: 2px; position: sticky; top: 53px; height: calc(100vh - 53px); overflow: auto; background: var(--bg-0); }
+.rail a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--radius-sm); color: var(--text-1); text-decoration: none; font-size: 13px; }
+.rail a:hover { background: var(--bg-2); color: var(--text-0); }
+.rail a[aria-current="page"] { background: var(--accent-soft); color: var(--text-0); box-shadow: inset 2px 0 0 var(--accent); }
+.rail a .n { font: 11px var(--mono); color: var(--text-2); width: 16px; }
+.rail .foot { margin-top: auto; padding: 10px; color: var(--text-2); font-size: 11px; line-height: 1.5; }
+
+main { padding: 20px 24px 40px; min-width: 0; }
+
+/* ── Department header ─────────────────────────────────── */
+.dept-head { display: grid; grid-template-columns: 1fr auto; gap: 12px 24px; align-items: end; margin-bottom: 18px; }
+.dept-head h1 { font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
+.dept-head h1 small { display: block; font: 11px var(--mono); color: var(--accent); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
+.dept-head p { color: var(--text-1); max-width: 70ch; }
+.mix { min-width: 260px; }
+.mix .bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--bg-3); }
+.mix .bar i { display: block; height: 100%; }
+.mix .cap { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-2); margin-top: 6px; gap: 8px; }
+
+/* ── Cards ─────────────────────────────────────────────── */
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+.card { grid-column: span 3; background: var(--bg-1); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 14px 12px; position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; cursor: pointer; transition: border-color .15s; text-align: left; }
+.card:hover { border-color: var(--line-strong); }
+.card.wide { grid-column: span 6; }
+.card.full { grid-column: 1 / -1; cursor: default; }
+.card h3 { font-size: 12px; font-weight: 600; color: var(--text-1); letter-spacing: .01em; padding-right: 92px; }
+.card .value { font: 700 30px/1.1 var(--mono); letter-spacing: -.02em; }
+.card .value small { font: 500 12px var(--font); color: var(--text-2); margin-left: 6px; letter-spacing: 0; }
+.card .note { font-size: 12px; color: var(--text-2); }
+.card.tone-attention .value { color: var(--accent); }
+.card.tone-good .value { color: var(--good); }
+.card.tone-bad .value { color: var(--bad); }
+.card .chip { position: absolute; top: 12px; right: 12px; }
+
+/* Synthetic cards are impossible to miss: hatched border band and a badge. */
+.card.is-synthetic { border-color: rgba(232, 102, 28, .45); background:
+  repeating-linear-gradient(135deg, rgba(232,102,28,.10) 0 6px, transparent 6px 14px) top / 100% 5px no-repeat, var(--bg-1); }
+.card.is-synthetic .value { color: var(--text-1); }
+
+.chip { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 2px 8px; font: 600 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; border: 1px solid; white-space: nowrap; }
+.chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.chip.source { color: var(--good); border-color: rgba(123,196,127,.4); }
+.chip.live { color: var(--live); border-color: rgba(79,163,255,.4); }
+.chip.derived { color: var(--derived); border-color: rgba(184,178,167,.35); }
+.chip.synthetic { color: var(--accent); border-color: rgba(232,102,28,.55); background: repeating-linear-gradient(135deg, rgba(232,102,28,.18) 0 4px, transparent 4px 8px); }
+
+/* ── Charts ────────────────────────────────────────────── */
+svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
+svg.chart text { fill: var(--text-2); font: 10.5px var(--font); }
+svg.chart .lbl { fill: var(--text-1); }
+svg.chart .num { fill: var(--text-0); font: 600 11px var(--mono); }
+.stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 6px; }
+.stages div { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px; }
+.stages b { display: block; font: 700 20px var(--mono); }
+.stages span { font-size: 10.5px; color: var(--text-2); }
+.stages div.hot { border-color: var(--accent); }
+.stages div.hot b { color: var(--accent); }
+
+/* ── Floor: PixelBots ──────────────────────────────────── */
+.floor { grid-column: 1 / -1; background: var(--bg-1); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+.floor canvas { image-rendering: pixelated; background: linear-gradient(#141416, #0e0e10); border-radius: var(--radius-sm); border: 1px solid var(--line); max-width: 100%; }
+.floor ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 16px; }
+.floor li { display: flex; gap: 8px; align-items: baseline; font-size: 12.5px; }
+.floor li i { width: 9px; height: 9px; border-radius: 2px; flex: none; transform: translateY(1px); }
+.floor li em { color: var(--text-2); font-style: normal; }
+
+/* ── Lists ─────────────────────────────────────────────── */
+.section-title { grid-column: 1 / -1; font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); margin-top: 8px; }
+.wf { grid-column: 1 / -1; background: var(--bg-1); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+.wf h4 { font-size: 13px; margin-bottom: 2px; }
+.wf p { font-size: 12px; color: var(--text-2); }
+.wf .gate { color: var(--accent); }
+.wf-graph { overflow-x: auto; margin: 8px 0; }
+.wf-graph svg { min-width: 760px; }
+.table { grid-column: 1 / -1; background: var(--bg-1); border: 1px solid var(--line); border-radius: var(--radius); overflow: auto; }
+.table table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.table th, .table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.table th { color: var(--text-2); font-weight: 600; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.table td.mono { font-family: var(--mono); color: var(--text-1); }
+.empty { color: var(--text-2); font-size: 12.5px; padding: 12px 14px; }
+
+.overview { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.ov { background: var(--bg-1); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 8px; }
+.ov:hover { border-color: var(--accent); }
+.ov b { font-size: 13px; }
+.ov span { font-size: 12px; color: var(--text-1); }
+
+/* ── Drill-down sheet ──────────────────────────────────── */
+dialog.sheet { margin: 0 0 0 auto; height: 100vh; max-height: 100vh; width: min(460px, 100vw); background: var(--bg-1); color: var(--text-0); border: 0; border-left: 1px solid var(--line-strong); padding: 20px; }
+dialog.sheet::backdrop { background: rgba(0,0,0,.55); }
+.sheet h2 { font-size: 17px; margin-bottom: 8px; padding-right: 30px; }
+.sheet dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 12.5px; margin: 14px 0; }
+.sheet dt { color: var(--text-2); }
+.sheet ul { padding-left: 18px; font-size: 12.5px; color: var(--text-1); display: grid; gap: 4px; }
+.sheet .close { position: absolute; top: 14px; right: 14px; background: var(--bg-3); border: 1px solid var(--line-strong); border-radius: 6px; width: 30px; height: 30px; cursor: pointer; }
+.banner { grid-column: 1 / -1; border: 1px dashed var(--line-strong); border-radius: var(--radius); padding: 10px 14px; color: var(--text-1); font-size: 12.5px; }
+.banner b { color: var(--accent); }
+
+/* ── Tablet (768–1199) ─────────────────────────────────── */
+@media (max-width: 1199px) {
+  .app { grid-template-columns: 1fr; }
+  .rail { position: sticky; top: 53px; height: auto; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 8px 12px; z-index: 4; scrollbar-width: none; }
+  .rail a { white-space: nowrap; }
+  .rail .foot { display: none; }
+  .card { grid-column: span 6; }
+  .card.wide { grid-column: span 12; }
+  .overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .legend { display: none; }
+}
+
+/* ── Samsung Fold, unfolded inner screen (~ 690–900 px) ── */
+@media (max-width: 900px) {
+  main { padding: 16px; }
+  .dept-head { grid-template-columns: 1fr; }
+  .mix { min-width: 0; }
+  .floor { grid-template-columns: 1fr; }
+}
+
+/* ── Samsung Fold cover screen and phones (≤ 480 px) ───── */
+@media (max-width: 480px) {
+  .topbar { flex-wrap: wrap; gap: 8px 12px; padding: 10px 12px; }
+  .brand small, .clock { display: none; }
+  .division { width: 100%; }
+  .division select { flex: 1; }
+  .rail { top: 92px; }
+  .card, .card.wide { grid-column: 1 / -1; }
+  .card .value { font-size: 26px; }
+  .overview { grid-template-columns: 1fr; }
+  .dept-head h1 { font-size: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

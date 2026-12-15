@@ -1,0 +1,151 @@
+{
+  "ranAt": "2026-12-15T06:12:40.862Z",
+  "node": "v22.23.5",
+  "dataMode": "with private snapshot",
+  "total": 35,
+  "pass": 35,
+  "fail": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "name": "HTTP API: views, approval flow and audit over the wire",
+      "ok": true
+    },
+    {
+      "name": "group-wide counts equal the sum of every division (additive metrics)",
+      "ok": true
+    },
+    {
+      "name": "a division with no source rows says so instead of inventing a number",
+      "ok": true
+    },
+    {
+      "name": "unknown division is rejected",
+      "ok": true
+    },
+    {
+      "name": "OpenClaw cannot execute anything that the founder has not approved",
+      "ok": true
+    },
+    {
+      "name": "agents cannot approve, even with a guessed token",
+      "ok": true
+    },
+    {
+      "name": "with no founder token configured, nobody can approve",
+      "ok": true
+    },
+    {
+      "name": "founder approval lets only OpenClaw execute, once, before expiry",
+      "ok": true
+    },
+    {
+      "name": "unknown actions and requesters are refused",
+      "ok": true
+    },
+    {
+      "name": "the audit trail detects edits, deletions and reordering",
+      "ok": true
+    },
+    {
+      "name": "saying \"I am OpenClaw\" without the OpenClaw token executes nothing",
+      "ok": true
+    },
+    {
+      "name": "a half-written log line does not stop the server, and the audit says it is broken",
+      "ok": true
+    },
+    {
+      "name": "with an audit key, a rewritten chain without the key fails",
+      "ok": true
+    },
+    {
+      "name": "eight departments in the order of the brief",
+      "ok": true
+    },
+    {
+      "name": "every agent named in the brief has the responsibility it was given",
+      "ok": true
+    },
+    {
+      "name": "every department metric id resolves for every department",
+      "ok": true
+    },
+    {
+      "name": "validator rejects bad records",
+      "ok": true
+    },
+    {
+      "name": "committed exports are up to date with the definitions",
+      "ok": true
+    },
+    {
+      "name": "every workflow is exported inactive",
+      "ok": true
+    },
+    {
+      "name": "connections only reference real nodes and node names are unique",
+      "ok": true
+    },
+    {
+      "name": "every External node sits downstream of a Gate node",
+      "ok": true
+    },
+    {
+      "name": "no credentials in git, and Gmail only drafts",
+      "ok": true
+    },
+    {
+      "name": "the tracker workflow runs every ten minutes",
+      "ok": true
+    },
+    {
+      "name": "every metric in every department and division carries a provenance label",
+      "ok": true
+    },
+    {
+      "name": "numbers with no real feed yet are labelled synthetic, never source",
+      "ok": true
+    },
+    {
+      "name": "source-backed headline numbers match the Notion and GitHub snapshots exactly",
+      "ok": true
+    },
+    {
+      "name": "public aggregates are exactly what the private snapshot produces",
+      "ok": true
+    },
+    {
+      "name": "nothing committed leaks private titles, machine or client names",
+      "ok": true
+    },
+    {
+      "name": "committed source aggregates hold counts only (runs everywhere, including CI)",
+      "ok": true
+    },
+    {
+      "name": "a real ticket feed replaces synthetic tickets and flips the label to source",
+      "ok": true
+    },
+    {
+      "name": "invalid records and unknown divisions are rejected",
+      "ok": true
+    },
+    {
+      "name": "record intake is refused without the feed token",
+      "ok": true
+    },
+    {
+      "name": "budget and proposal rows stay out of the revenue and expense chart",
+      "ok": true
+    },
+    {
+      "name": "factory tracker keeps a ten-minute window and renders markdown",
+      "ok": true
+    },
+    {
+      "name": "no API keys or tokens anywhere in Studex One or its docs",
+      "ok": true
+    }
+  ]
+}

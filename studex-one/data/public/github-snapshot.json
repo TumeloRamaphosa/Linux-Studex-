@@ -1,0 +1,15 @@
+{
+  "repo": "TumeloRamaphosa/Linux-Studex-",
+  "retrievedAt": "2026-12-15T05:56:31.227Z",
+  "source": "GitHub REST API, repos/TumeloRamaphosa/Linux-Studex-/pulls (read-only)",
+  "openPrs": 30,
+  "draftPrs": 4,
+  "openOlderThan14Days": 14,
+  "oldestOpenDays": 39,
+  "openByCategory": {
+    "product": 10,
+    "skills-library": 20
+  },
+  "closedPrs": 1,
+  "mergedPrs": 1
+}
