@@ -84,7 +84,7 @@
     },
     "client": {
       "type": "object",
-      "required": ["id", "name", "divisionId", "stage", "provenance"],
+      "required": ["id", "name", "divisionId", "stage", "valueZar", "provenance"],
       "properties": {
         "id": { "type": "string" },
         "name": { "type": "string" },
@@ -103,8 +103,8 @@
         "status": { "enum": ["open", "pending", "resolved"] },
         "priority": { "enum": ["low", "normal", "high", "urgent"] },
         "channel": { "enum": ["email", "whatsapp", "web", "phone"] },
-        "openedAt": { "type": "string" },
-        "resolvedAt": { "type": ["string", "null"] },
+        "openedAt": { "type": "string", "format": "date-time" },
+        "resolvedAt": { "type": ["string", "null"], "format": "date-time" },
         "provenance": { "$ref": "#/definitions/provenance" }
       }
     },
@@ -117,7 +117,7 @@
         "type": { "enum": ["revenue", "expense", "budget", "proposal"] },
         "category": { "type": "string" },
         "amountZar": { "type": "number" },
-        "date": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
         "status": { "enum": ["recorded", "proposed", "frozen", "approved"] },
         "provenance": { "$ref": "#/definitions/provenance" }
       }

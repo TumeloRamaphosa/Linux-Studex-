@@ -135,6 +135,8 @@
       "parameters": {
         "method": "POST",
         "url": "={{ $env.STUDEX_ONE_URL }}/api/one/approvals/{{ $json.id }}/execute",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -146,6 +148,12 @@
         },
         "options": {
           "timeout": 15000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "PLACEHOLDER_OPENCLAW_TOKEN_X_OPENCLAW_TOKEN_",
+          "name": "PLACEHOLDER openclaw token (x-openclaw-token)"
         }
       }
     }

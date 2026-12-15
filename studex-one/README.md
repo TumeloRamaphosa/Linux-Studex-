@@ -9,7 +9,7 @@ data and are drawn with an orange hatched band. Nothing is copied from reference
 
 ```bash
 npm start                 # UI + API at http://127.0.0.1:4100 (binds to localhost only)
-npm test                  # 29 tests: model, provenance, divisions, gates, audit, n8n, API, secrets
+npm test                  # 35 tests: model, provenance, divisions, gates, audit, n8n, API, secrets
 npm run snapshot:github   # refresh GitHub numbers (read-only, needs gh)
 npm run snapshot:public   # rebuild public counts from data/private/source-snapshot.json
 node bin/build-n8n-library.mjs   # rebuild n8n exports from n8n/definitions.mjs

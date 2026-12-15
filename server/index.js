@@ -69,6 +69,9 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Studex One keeps private source data and logs next to its code; never serve them as static files.
+app.use(['/studex-one/data', '/studex-one/logs', '/studex-one/evidence/test-output.txt'], (req, res) => res.status(404).end());
+
 // Serve the dashboard HTML statically
 app.use(express.static(path.resolve(__dirname, '..')));
 
@@ -83,7 +86,9 @@ app.use('/api/network', networkRoutes());
 
 // Studex One: UI at /studex-one/public/index.html, API at /api/one.
 // Live agent status comes from this process; it is an in-process report, not a VM heartbeat.
+// This server listens on every interface, so row-level private data stays off unless STUDEX_ONE_SHOW_PRIVATE=1.
 const studexOne = createStudexOneStore({
+  includePrivate: process.env.STUDEX_ONE_SHOW_PRIVATE === '1',
   logDir: path.resolve(__dirname, '..', 'studex-one', 'logs'),
   liveAgents: () => Object.values(agents).map(a => ({ name: a.name, status: a.state.status, messages: a.state.messages })),
 });

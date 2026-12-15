@@ -24,9 +24,9 @@ Back to [[README]]. Source: founder brief, 2026-12-15. Data: `studex-one/data/pu
 - **Bloop**: [[DESIGN-SYSTEM]], `public/app.css`, PixelBots.
 - **Toro**: `lib/`, `server/handler.js`, `public/app.js`.
 - **Nibb**: [[AUDIT]] and the Notion / GitHub source snapshots.
-- **Zuzu**: `studex-one/test/` (29 tests) and the screenshot checks.
+- **Zuzu**: `studex-one/test/` (35 tests) and the screenshot checks.
 - **Plix**: these notes.
 - **Rumo**: the draft pull request; nothing merged or deployed.
-- **Vexa**: independent review is still open; see the PR.
+- **Vexa**: independent review done; its 3 serious and 9 smaller findings are fixed and covered by tests.
 - **Hermes**: Factory Tracker entries.
 - **OpenClaw**: executes nothing until the founder approves a request.

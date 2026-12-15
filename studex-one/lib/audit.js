@@ -1,19 +1,27 @@
 // Append-only, hash-chained audit trail. Each event commits to the previous one,
 // so editing or deleting any past event breaks verify().
-import { createHash } from 'node:crypto';
+import { createHash, createHmac } from 'node:crypto';
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 const GENESIS = '0'.repeat(64);
-const digest = (e) => createHash('sha256').update(JSON.stringify([e.seq, e.at, e.actor, e.action, e.detail || {}, e.prevHash])).digest('hex');
+// With STUDEX_AUDIT_KEY set, each hash is an HMAC, so someone who can edit the log file cannot
+// recompute a valid chain. Without it the chain still catches partial edits, deletions and reordering.
+const digest = (e, key = process.env.STUDEX_AUDIT_KEY) => {
+  const body = JSON.stringify([e.seq, e.at, e.actor, e.action, e.detail || {}, e.prevHash]);
+  return (key ? createHmac('sha256', key) : createHash('sha256')).update(body).digest('hex');
+};
 
 export class AuditLog {
   constructor({ file = null, clock = () => new Date().toISOString() } = {}) {
     this.file = file;
     this.clock = clock;
     this.events = [];
+    this.loadErrors = 0;
     if (file && existsSync(file)) {
-      this.events = readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+      for (const l of readFileSync(file, 'utf8').split('\n').filter(Boolean)) {
+        try { this.events.push(JSON.parse(l)); } catch { this.loadErrors++; }
+      }
     }
   }
 
@@ -31,6 +39,7 @@ export class AuditLog {
   }
 
   verify(events = this.events) {
+    if (events === this.events && this.loadErrors) return { ok: false, brokenAt: -1, length: events.length, loadErrors: this.loadErrors };
     let prevHash = GENESIS;
     for (const [i, e] of events.entries()) {
       if (e.seq !== i || e.prevHash !== prevHash || digest(e) !== e.hash) return { ok: false, brokenAt: i, length: events.length };

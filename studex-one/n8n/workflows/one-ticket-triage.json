@@ -33,7 +33,7 @@
         200
       ],
       "parameters": {
-        "jsCode": "const b = $input.first().json.body || {};\nreturn [{ json: { id: b.id, divisionId: b.divisionId || 'group', channel: b.channel || 'email', text: String(b.text || '').slice(0, 4000), openedAt: new Date().toISOString() } }];"
+        "jsCode": "const b = $input.first().json.body || {};\nreturn [{ json: { id: b.id || `tk-${Date.now()}`, divisionId: b.divisionId || 'group', channel: b.channel || 'email', text: String(b.text || '').slice(0, 4000), openedAt: new Date().toISOString() } }];"
       }
     },
     {
@@ -86,6 +86,14 @@
         "jsonBody": "={{ JSON.stringify($json) }}",
         "options": {
           "timeout": 15000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "PLACEHOLDER_STUDEX_ONE_FEED_TOKEN",
+          "name": "PLACEHOLDER studex one feed token"
         }
       }
     },
@@ -133,7 +141,9 @@
         "operation": "create",
         "subject": "We have your request",
         "message": "Thanks, we have your request and will come back to you. (Draft for founder review.)",
-        "options": {}
+        "options": {
+          "sendTo": "={{ $('New support ticket').first().json.body.email }}"
+        }
       },
       "credentials": {
         "gmailOAuth2": {

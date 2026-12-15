@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-15T06:06:20.972Z",
+  "ranAt": "2026-12-15T06:12:40.862Z",
   "node": "v22.23.5",
   "dataMode": "with private snapshot",
-  "total": 29,
-  "pass": 29,
+  "total": 35,
+  "pass": 35,
   "fail": 0,
   "skipped": 0,
   "tests": [
@@ -45,6 +45,18 @@
     },
     {
       "name": "the audit trail detects edits, deletions and reordering",
+      "ok": true
+    },
+    {
+      "name": "saying \"I am OpenClaw\" without the OpenClaw token executes nothing",
+      "ok": true
+    },
+    {
+      "name": "a half-written log line does not stop the server, and the audit says it is broken",
+      "ok": true
+    },
+    {
+      "name": "with an audit key, a rewritten chain without the key fails",
       "ok": true
     },
     {
@@ -108,11 +120,23 @@
       "ok": true
     },
     {
+      "name": "committed source aggregates hold counts only (runs everywhere, including CI)",
+      "ok": true
+    },
+    {
       "name": "a real ticket feed replaces synthetic tickets and flips the label to source",
       "ok": true
     },
     {
       "name": "invalid records and unknown divisions are rejected",
+      "ok": true
+    },
+    {
+      "name": "record intake is refused without the feed token",
+      "ok": true
+    },
+    {
+      "name": "budget and proposal rows stay out of the revenue and expense chart",
       "ok": true
     },
     {

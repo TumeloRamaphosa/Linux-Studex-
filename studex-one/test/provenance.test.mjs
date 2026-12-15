@@ -65,3 +65,15 @@ test('nothing committed leaks private titles, machine or client names', { skip: 
     for (const s of secrets) assert.ok(!body.includes(s), `${path.relative(ROOT, f)} contains private text: ${s}`);
   }
 });
+
+test('committed source aggregates hold counts only (runs everywhere, including CI)', () => {
+  const a = JSON.parse(readFileSync(path.join(ROOT, 'data/public/source-aggregates.json'), 'utf8'));
+  const allowedStrings = new Set([a.retrievedAt, a.note, ...Object.values(a.sources)]);
+  const walk = (v, where) => {
+    if (typeof v === 'number') return;
+    if (typeof v === 'string') return assert.ok(allowedStrings.has(v), `${where} holds text: ${v}`);
+    if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, `${where}.${k}`);
+  };
+  walk(a, 'aggregates');
+  assert.doesNotMatch(JSON.stringify(a), /monthlyCost|"task"|"name"|"company"/);
+});

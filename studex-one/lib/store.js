@@ -10,23 +10,24 @@ import { divisionFor, loadSources, readJson, ROOT } from './sources.js';
 import { generateSynthetic, SYNTHETIC_SOURCE } from './synthetic.js';
 import { FactoryTracker } from './tracker.js';
 import { assertValid } from './validate.js';
+import { tokenMatches } from './approvals.js';
 
 const ENTITY = { tickets: 'ticket', clients: 'client', financial: 'financialRecord' };
 
-export function createStore({ logDir = null, founderToken, liveAgents = null, clock } = {}) {
+export function createStore({ logDir = null, founderToken, openclawToken, feedToken = process.env.STUDEX_FEED_TOKEN || '', includePrivate = true, liveAgents = null, clock } = {}) {
   const divisions = readJson('data/public/divisions.json').divisions.map((d) => ({ ...d, provenance: readJson('data/public/divisions.json').provenance }));
   const deptFile = readJson('data/public/departments.json');
   const departments = deptFile.departments.map((d) => ({ ...d, provenance: deptFile.provenance })).sort((a, b) => a.order - b.order);
   const agentFile = readJson('data/public/agents.json');
   const agents = agentFile.agents.map((a) => ({ ...a, provenance: agentFile.provenance }));
   const workflows = readJson('n8n/library.json').workflows;
-  const sources = loadSources();
+  const sources = loadSources({ includePrivate });
   const synthetic = generateSynthetic(divisions.map((d) => d.id));
   const testsFile = path.join(ROOT, 'evidence', 'test-results.json');
   const tests = existsSync(testsFile) ? JSON.parse(readFileSync(testsFile, 'utf8')) : null;
 
   const audit = new AuditLog({ file: logDir && path.join(logDir, 'audit.jsonl'), clock: clock && (() => clock().toISOString()) });
-  const approvals = new ApprovalQueue({ audit, founderToken, clock });
+  const approvals = new ApprovalQueue({ audit, founderToken, openclawToken, clock });
   const tracker = new FactoryTracker({ file: logDir && path.join(logDir, 'tracker.jsonl'), clock: clock && (() => clock().toISOString()) });
   const records = { tickets: [], clients: [], financial: [] };
 
@@ -84,9 +85,13 @@ export function createStore({ logDir = null, founderToken, liveAgents = null, cl
     };
   }
 
-  function addRecord(entity, body, actor = 'api') {
+  // Real feeds post records with the feed token (STUDEX_FEED_TOKEN). With no token configured, intake is off.
+  function addRecord(entity, body, actor = 'api', { token, trusted = false } = {}) {
     const def = ENTITY[entity];
     if (!def) throw Object.assign(new Error(`Unknown entity: ${entity}`), { status: 404 });
+    if (!trusted && !tokenMatches(feedToken, token)) throw Object.assign(new Error('Record intake needs the feed token.'), { status: 403 });
+    if (!body || typeof body !== 'object' || Array.isArray(body)) throw Object.assign(new Error('Record must be a JSON object'), { status: 400 });
+    if (body.divisionId === 'all') throw Object.assign(new Error('A record belongs to one division, not "all"'), { status: 400 });
     const rec = { ...body, provenance: { kind: 'source', source: `intake via /api/one/records/${entity} (${actor})`, retrievedAt: new Date().toISOString() } };
     try {
       assertValid(rec, def);

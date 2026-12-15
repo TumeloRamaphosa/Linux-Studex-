@@ -32,7 +32,7 @@ export function buildMetrics(ctx, division) {
   const mech = bucket(A.mechs, division);
   const clients = S.clients.filter(inDiv);
   const tickets = S.tickets.filter(inDiv);
-  const ledger = S.ledger.filter(inDiv);
+  const ledger = S.ledger.filter(inDiv).filter((r) => r.type === 'revenue' || r.type === 'expense');
   const content = S.content.filter(inDiv);
   const pendingApprovals = approvals.list().filter((a) => a.status === 'pending').length;
   const agentsIn = (dept) => agents.filter((a) => a.departments.includes(dept)).map((a) => a.name);

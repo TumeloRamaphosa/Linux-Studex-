@@ -55,8 +55,8 @@ export function aggregate(snapshot) {
   };
 }
 
-export function loadSources() {
-  const priv = loadPrivateSnapshot();
+export function loadSources({ includePrivate = true } = {}) {
+  const priv = includePrivate ? loadPrivateSnapshot() : null;
   const aggregates = readJson('data/public/source-aggregates.json');
   const github = readJson('data/public/github-snapshot.json');
   return { aggregates, github, private: priv };

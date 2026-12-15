@@ -95,7 +95,9 @@
         "operation": "create",
         "subject": "={{ $json.subject }}",
         "message": "={{ $json.body }}",
-        "options": {}
+        "options": {
+          "sendTo": "={{ $env.STUDEX_FOUNDER_EMAIL }}"
+        }
       },
       "credentials": {
         "gmailOAuth2": {

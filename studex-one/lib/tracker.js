@@ -3,16 +3,24 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
+export const TRACKER_STATUS = ['progress', 'done', 'waiting', 'blocked', 'alert', 'shipped'];
+
 export class FactoryTracker {
   constructor({ file = null, clock = () => new Date().toISOString() } = {}) {
     this.file = file;
     this.clock = clock;
-    this.entries = file && existsSync(file) ? readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
+    this.entries = [];
+    if (file && existsSync(file)) {
+      for (const l of readFileSync(file, 'utf8').split('\n').filter(Boolean)) {
+        try { this.entries.push(JSON.parse(l)); } catch { /* skip a half-written line */ }
+      }
+    }
   }
 
   add({ agent = 'hermes', status = 'progress', text }) {
     if (!text || typeof text !== 'string') throw Object.assign(new Error('text is required'), { status: 400 });
-    const e = { at: this.clock(), agent, status, text: text.slice(0, 500) };
+    if (!TRACKER_STATUS.includes(status)) throw Object.assign(new Error(`status must be one of ${TRACKER_STATUS.join(', ')}`), { status: 400 });
+    const e = { at: this.clock(), agent: String(agent).replace(/[^a-z0-9-]/gi, '').slice(0, 24) || 'unknown', status, text: text.replace(/[\r\n]+/g, ' ').slice(0, 500) };
     this.entries.push(e);
     if (this.file) {
       mkdirSync(path.dirname(this.file), { recursive: true });

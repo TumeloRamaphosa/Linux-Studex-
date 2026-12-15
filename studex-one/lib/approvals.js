@@ -3,6 +3,11 @@
 // OpenClaw may mark an APPROVED, unexpired request as executed. Everything is audited.
 import { randomUUID, timingSafeEqual } from 'node:crypto';
 
+export function tokenMatches(expected, given) {
+  if (!expected || typeof given !== 'string' || given.length !== expected.length) return false;
+  return timingSafeEqual(Buffer.from(given), Buffer.from(expected));
+}
+
 // Actions that always need the founder's typed yes (founder rule, 2026-12-13).
 export const GATED_ACTIONS = [
   'send-message', 'publish', 'spend-money', 'shopify-access', 'change-credentials',
@@ -12,17 +17,17 @@ export const GATED_ACTIONS = [
 const AGENT_IDS = new Set(['bloop', 'toro', 'quill', 'nibb', 'vexa', 'zuzu', 'plix', 'rumo', 'hermes', 'openclaw', 'n8n']);
 
 export class ApprovalQueue {
-  constructor({ audit, founderToken = process.env.STUDEX_FOUNDER_TOKEN || '', ttlHours = 24, clock = () => new Date() } = {}) {
+  constructor({ audit, founderToken = process.env.STUDEX_FOUNDER_TOKEN || '', openclawToken = process.env.STUDEX_OPENCLAW_TOKEN || '', ttlHours = 24, clock = () => new Date() } = {}) {
     this.audit = audit;
     this.founderToken = founderToken;
+    this.openclawToken = openclawToken;
     this.ttlMs = ttlHours * 3600e3;
     this.clock = clock;
     this.items = new Map();
   }
 
   isFounder(token) {
-    if (!this.founderToken || typeof token !== 'string' || token.length !== this.founderToken.length) return false;
-    return timingSafeEqual(Buffer.from(token), Buffer.from(this.founderToken));
+    return tokenMatches(this.founderToken, token);
   }
 
   request({ action, target = '', requestedBy }) {
@@ -51,11 +56,12 @@ export class ApprovalQueue {
     return a;
   }
 
-  // OpenClaw asks to execute. Allowed only for an approved, unexpired request.
-  authorizeExecution(id, { agent }) {
+  // OpenClaw asks to execute. Allowed only for an approved, unexpired request, and only
+  // with OpenClaw's own secret (STUDEX_OPENCLAW_TOKEN). A header that merely says "openclaw" is not enough.
+  authorizeExecution(id, { agent, openclawToken }) {
     const a = this.get(id);
-    if (agent !== 'openclaw') {
-      this.audit.record(agent || 'unknown', 'execution.refused', { id, reason: 'only OpenClaw executes' });
+    if (agent !== 'openclaw' || !tokenMatches(this.openclawToken, openclawToken)) {
+      this.audit.record(String(agent || 'unknown').slice(0, 40), 'execution.refused', { id, reason: 'only OpenClaw, with its token, executes' });
       throw Object.assign(new Error('Only OpenClaw executes approved actions.'), { status: 403 });
     }
     if (a.status === 'approved' && new Date(a.expiresAt) < this.clock()) a.status = 'expired';

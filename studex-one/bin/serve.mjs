@@ -18,9 +18,15 @@ export function startServer({ port = Number(process.env.PORT) || 4100, host = '1
       req.url = req.url.slice('/api/one'.length) || '/';
       return api(req, res);
     }
-    const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    let rel;
+    try {
+      rel = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    } catch {
+      res.statusCode = 400;
+      return res.end('Bad request');
+    }
     const file = path.normalize(path.join(publicDir, rel === '/' ? 'index.html' : rel));
-    if (!file.startsWith(publicDir)) { res.statusCode = 403; return res.end(); }
+    if (!file.startsWith(publicDir + path.sep)) { res.statusCode = 403; return res.end(); }
     try {
       const body = await readFile(file);
       res.setHeader('Content-Type', TYPES[path.extname(file)] || 'application/octet-stream');

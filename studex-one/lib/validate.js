@@ -27,7 +27,10 @@ export function validate(value, def, where = '$', errors = []) {
   if (typeof value === 'string') {
     if (def.pattern && !new RegExp(def.pattern).test(value)) errors.push(`${where}: does not match ${def.pattern}`);
     if (def.minLength && value.length < def.minLength) errors.push(`${where}: shorter than ${def.minLength}`);
+    if (def.format === 'date' && !/^\d{4}-\d{2}-\d{2}$/.test(value)) errors.push(`${where}: not a YYYY-MM-DD date`);
+    if ((def.format === 'date' || def.format === 'date-time') && Number.isNaN(Date.parse(value))) errors.push(`${where}: not a valid date`);
   }
+  if (typeof value === 'number' && !Number.isFinite(value)) errors.push(`${where}: not a finite number`);
   if (typeof value === 'number') {
     if (def.minimum !== undefined && value < def.minimum) errors.push(`${where}: below ${def.minimum}`);
     if (def.maximum !== undefined && value > def.maximum) errors.push(`${where}: above ${def.maximum}`);

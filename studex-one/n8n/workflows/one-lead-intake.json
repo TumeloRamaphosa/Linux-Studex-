@@ -33,7 +33,7 @@
         200
       ],
       "parameters": {
-        "jsCode": "const b = $input.first().json.body || {};\nconst score = (b.company ? 1 : 0) + (b.budgetZar > 0 ? 1 : 0) + (b.timeline ? 1 : 0);\nreturn [{ json: { id: b.id, name: b.company || 'Unknown', divisionId: b.divisionId || 'group', stage: score >= 2 ? 'qualified' : 'lead', valueZar: Number(b.budgetZar) || 0 } }];"
+        "jsCode": "const b = $input.first().json.body || {};\nconst score = (b.company ? 1 : 0) + (b.budgetZar > 0 ? 1 : 0) + (b.timeline ? 1 : 0);\nreturn [{ json: { id: b.id || `lead-${Date.now()}`, name: b.company || 'Unknown', divisionId: b.divisionId || 'group', stage: score >= 2 ? 'qualified' : 'lead', valueZar: Number(b.budgetZar) || 0 } }];"
       }
     },
     {
@@ -53,6 +53,14 @@
         "jsonBody": "={{ JSON.stringify($json) }}",
         "options": {
           "timeout": 15000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "PLACEHOLDER_STUDEX_ONE_FEED_TOKEN",
+          "name": "PLACEHOLDER studex one feed token"
         }
       }
     },
@@ -100,7 +108,9 @@
         "operation": "create",
         "subject": "Thanks for reaching out",
         "message": "Thanks for your enquiry. (Draft for founder review.)",
-        "options": {}
+        "options": {
+          "sendTo": "={{ $('New lead').first().json.body.email }}"
+        }
       },
       "credentials": {
         "gmailOAuth2": {

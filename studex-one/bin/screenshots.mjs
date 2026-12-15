@@ -52,16 +52,24 @@ for (const s of shots) {
   await page.goto(`${base}/#/${s.dept}?division=${s.division}`);
   await page.waitForSelector(`body[data-ready="${s.dept}"]`, { timeout: 15000 });
   await page.waitForTimeout(300);
-  const check = await page.evaluate(() => ({
-    overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
-    cards: document.querySelectorAll('.card').length,
-    syntheticCards: document.querySelectorAll('.card.is-synthetic').length,
-    syntheticUnlabelled: [...document.querySelectorAll('.card.is-synthetic')].filter((c) => !c.querySelector('.chip.synthetic')).length,
-    rail: document.querySelectorAll('#rail a').length,
-  }));
+  const check = await page.evaluate(async ([dept, division]) => {
+    // Ask the API independently which metrics are synthetic, then compare with what is on screen.
+    const v = await (await fetch(`/api/one/departments/${dept}?division=${division}`)).json();
+    const expected = v.metrics.filter((m) => m.provenance.kind === 'synthetic').map((m) => m.label);
+    const cards = [...document.querySelectorAll('.card[data-i]')];
+    const shown = cards.filter((c) => c.querySelector('.chip.synthetic') && /Synthetic test data/.test(c.textContent)).map((c) => c.querySelector('h3').textContent);
+    return {
+      overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
+      cards: cards.length,
+      syntheticExpected: expected.length,
+      syntheticUnlabelled: expected.filter((l) => !shown.includes(l)).length,
+      everyMetricShown: cards.length === v.metrics.length,
+      rail: document.querySelectorAll('#rail a').length,
+    };
+  }, [s.dept, s.division]);
   const file = `${s.v.name}-${s.dept}-${s.division}.png`;
   await page.screenshot({ path: path.join(out, file), fullPage: true });
-  results.push({ file, viewport: `${s.v.width}x${s.v.height}`, dept: s.dept, division: s.division, errors, ...check, pass: !errors.length && !check.overflowX && check.rail === 8 && check.syntheticUnlabelled === 0 && check.cards > 0 });
+  results.push({ file, viewport: `${s.v.width}x${s.v.height}`, dept: s.dept, division: s.division, errors, ...check, pass: !errors.length && !check.overflowX && check.rail === 8 && check.syntheticUnlabelled === 0 && check.everyMetricShown });
   await page.close();
 }
 await browser.close();

@@ -39,7 +39,7 @@
         200
       ],
       "parameters": {
-        "jsCode": "const text = String($input.first().json.data || '');\nconst [head, ...rows] = text.trim().split(/\\r?\\n/);\nconst cols = head.split(',');\nreturn rows.map(r => { const v = r.split(','); const o = Object.fromEntries(cols.map((c, i) => [c.trim(), (v[i] || '').trim()])); return { json: { id: o.id, divisionId: o.divisionId, type: o.type, category: o.category, amountZar: Number(o.amountZar), date: o.date, status: 'recorded' } }; });"
+        "jsCode": "const text = String($input.first().json.data || '');\nconst [head, ...rows] = text.trim().split(/\\r?\\n/);\nconst cols = head.split(',');\nreturn rows.map((r, n) => { const v = r.split(','); const o = Object.fromEntries(cols.map((c, i) => [c.trim(), (v[i] || '').trim()])); return { json: { id: o.id || `fin-${Date.now()}-${n}`, divisionId: o.divisionId, type: o.type, category: o.category, amountZar: Number(o.amountZar), date: o.date, status: 'recorded' } }; });"
       }
     },
     {
@@ -59,6 +59,14 @@
         "jsonBody": "={{ JSON.stringify($json) }}",
         "options": {
           "timeout": 15000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "PLACEHOLDER_STUDEX_ONE_FEED_TOKEN",
+          "name": "PLACEHOLDER studex one feed token"
         }
       }
     }

@@ -30,6 +30,6 @@ Nothing was copied from the reference screenshots. Departments without a real fe
 ## Run it
 ```bash
 cd studex-one && npm start          # http://127.0.0.1:4100, local only
-npm test                            # 29 tests
+npm test                            # 35 tests
 ```
 Inside the Agent OS: `cd server && npm start`, then open `/studex-one/public/index.html`.

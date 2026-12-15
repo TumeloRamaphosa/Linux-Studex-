@@ -16,3 +16,4 @@ Times are UTC. Newest at the bottom.
 | 2026-12-15 06:06 | zuzu | done | 29 of 29 tests pass; 15 of 15 screenshot checks pass at desktop, tablet, Fold open and Fold cover. |
 | 2026-12-15 06:06 | plix | done | Design, architecture, data model, agent roles and workflow notes written Obsidian-ready in docs/studex-one. |
 | 2026-12-15 06:06 | rumo | waiting | Draft PR prepared. Nothing merged or deployed; waiting on the founder. |
+| 2026-12-15 06:12 | vexa | done | Independent review: 3 serious and 9 smaller findings fixed (OpenClaw token, private data off the network, crash on a bad URL); 35 of 35 tests pass. |
