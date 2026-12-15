@@ -1,0 +1,228 @@
+{
+  "name": "Studex One: approval gate and OpenClaw hand-off",
+  "nodes": [
+    {
+      "id": "827b1498-8717-5706-8bb6-b2cccff71983",
+      "name": "Agent asks for a gated action",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        200
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "studex-one/approval-request",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "PLACEHOLDER_STUDEX_ONE_WEBHOOK_HEADER",
+          "name": "PLACEHOLDER studex one webhook header"
+        }
+      }
+    },
+    {
+      "id": "9568a8a0-a257-54e2-8986-0a2292cd242c",
+      "name": "Record pending request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.STUDEX_ONE_URL }}/api/one/approvals",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ action: $json.body.action, target: $json.body.target, requestedBy: $json.body.requestedBy }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "f7248176-06da-5e5c-8dc9-1917fe27c508",
+      "name": "Every 5 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        380
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1360a688-d5bb-5acc-8726-844e27fc46d8",
+      "name": "List approved requests",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        380
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.STUDEX_ONE_URL }}/api/one/approvals?status=approved",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "cdd424f2-eb73-5932-8fc2-1d65b8deff29",
+      "name": "One item per approved request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        200
+      ],
+      "parameters": {
+        "jsCode": "return ($input.first().json.items || []).map(a => ({ json: a }));"
+      }
+    },
+    {
+      "id": "e2349728-86ba-5351-80c9-c64757ef962d",
+      "name": "Gate: approved and unexpired",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        960,
+        200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.status === 'approved' && new Date($json.expiresAt) > new Date() }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "d6143de9-6cb0-5583-8934-909f7a7e8f7a",
+      "name": "External: Hand to OpenClaw",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.STUDEX_ONE_URL }}/api/one/approvals/{{ $json.id }}/execute",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-agent",
+              "value": "openclaw"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Agent asks for a gated action": {
+      "main": [
+        [
+          {
+            "node": "Record pending request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every 5 minutes": {
+      "main": [
+        [
+          {
+            "node": "List approved requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List approved requests": {
+      "main": [
+        [
+          {
+            "node": "One item per approved request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per approved request": {
+      "main": [
+        [
+          {
+            "node": "Gate: approved and unexpired",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate: approved and unexpired": {
+      "main": [
+        [
+          {
+            "node": "External: Hand to OpenClaw",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Johannesburg",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "studex-one"
+    },
+    {
+      "name": "governance"
+    }
+  ]
+}

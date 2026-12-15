@@ -1,0 +1,119 @@
+{
+  "name": "Studex One: ledger import from CSV",
+  "nodes": [
+    {
+      "id": "58574780-e0f4-56b8-89b3-efb376c89e65",
+      "name": "Run import",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "e14e61fc-0499-56a9-892c-df42283fcb12",
+      "name": "Fetch ledger CSV",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        200
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.STUDEX_LEDGER_CSV_URL }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "33e528e7-8c6e-5c8b-8d68-8e610cc0b9f4",
+      "name": "Parse CSV rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        200
+      ],
+      "parameters": {
+        "jsCode": "const text = String($input.first().json.data || '');\nconst [head, ...rows] = text.trim().split(/\\r?\\n/);\nconst cols = head.split(',');\nreturn rows.map(r => { const v = r.split(','); const o = Object.fromEntries(cols.map((c, i) => [c.trim(), (v[i] || '').trim()])); return { json: { id: o.id, divisionId: o.divisionId, type: o.type, category: o.category, amountZar: Number(o.amountZar), date: o.date, status: 'recorded' } }; });"
+      }
+    },
+    {
+      "id": "e0efcb89-2d6b-540d-8086-57ee87876df2",
+      "name": "Store records in Studex One",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.STUDEX_ONE_URL }}/api/one/records/financial",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Run import": {
+      "main": [
+        [
+          {
+            "node": "Fetch ledger CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch ledger CSV": {
+      "main": [
+        [
+          {
+            "node": "Parse CSV rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse CSV rows": {
+      "main": [
+        [
+          {
+            "node": "Store records in Studex One",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Johannesburg",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "studex-one"
+    },
+    {
+      "name": "finance"
+    }
+  ]
+}

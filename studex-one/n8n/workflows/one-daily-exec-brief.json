@@ -1,0 +1,172 @@
+{
+  "name": "Studex One: 06:00 executive brief (Gmail draft)",
+  "nodes": [
+    {
+      "id": "f3966907-dd6c-59c4-818a-87db6ddd5fe1",
+      "name": "06:00 SAST daily",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        200
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 6 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "e9935d0b-1424-509e-8e2e-026666b165a3",
+      "name": "Fetch group overview",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        200
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.STUDEX_ONE_URL }}/api/one/overview?division=all",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "c2066ccc-e8db-54d8-86f8-20ac56acfae7",
+      "name": "Compose brief",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        200
+      ],
+      "parameters": {
+        "jsCode": "const o = $input.first().json;\nconst lines = o.departments.map(d => `${d.name}: ${d.headline}`);\nreturn [{ json: { subject: `Studex One brief ${new Date().toISOString().slice(0,10)}`, body: lines.join('\\n') + '\\n\\nNumbers marked SYNTHETIC are test data.' } }];"
+      }
+    },
+    {
+      "id": "4cad6f30-eaff-5e77-8b89-83749abebfdb",
+      "name": "Gate: drafts enabled",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        960,
+        200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $env.STUDEX_BRIEF_DRAFTS === 'on' }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "4eeaee8a-8fe3-5fab-8a73-11806d9497f4",
+      "name": "External: Save brief as Gmail draft",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1200,
+        200
+      ],
+      "parameters": {
+        "resource": "draft",
+        "operation": "create",
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.body }}",
+        "options": {}
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PLACEHOLDER_STUDEX_GMAIL",
+          "name": "PLACEHOLDER studex gmail"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "06:00 SAST daily": {
+      "main": [
+        [
+          {
+            "node": "Fetch group overview",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch group overview": {
+      "main": [
+        [
+          {
+            "node": "Compose brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compose brief": {
+      "main": [
+        [
+          {
+            "node": "Gate: drafts enabled",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate: drafts enabled": {
+      "main": [
+        [
+          {
+            "node": "External: Save brief as Gmail draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Johannesburg",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "studex-one"
+    },
+    {
+      "name": "executive"
+    }
+  ]
+}

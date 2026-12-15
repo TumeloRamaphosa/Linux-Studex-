@@ -23,6 +23,10 @@ import mcpRoutes from './routes/mcp.js';
 import llmMeshRoutes from './routes/llm-mesh.js';
 import networkRoutes from './routes/network.js';
 
+// Studex One departmental command centre (zero-dependency module in ../studex-one)
+import { createStore as createStudexOneStore } from '../studex-one/lib/store.js';
+import { createHandler as createStudexOneHandler } from '../studex-one/server/handler.js';
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = parseInt(process.env.PORT) || 4000;
 
@@ -77,6 +81,14 @@ app.use('/api/mcp', mcpRoutes(mcpServer));
 app.use('/api/llm-mesh', llmMeshRoutes(llmMesh));
 app.use('/api/network', networkRoutes());
 
+// Studex One: UI at /studex-one/public/index.html, API at /api/one.
+// Live agent status comes from this process; it is an in-process report, not a VM heartbeat.
+const studexOne = createStudexOneStore({
+  logDir: path.resolve(__dirname, '..', 'studex-one', 'logs'),
+  liveAgents: () => Object.values(agents).map(a => ({ name: a.name, status: a.state.status, messages: a.state.messages })),
+});
+app.use('/api/one', createStudexOneHandler(studexOne));
+
 // POST /api/tmux — execute a tmux command
 app.post('/api/tmux', async (req, res) => {
   const { command, window } = req.body;
@@ -117,4 +129,5 @@ app.listen(PORT, '0.0.0.0', () => {
   console.log(`▸ Sandbox:   http://localhost:${PORT}/api/sandbox`);
   console.log(`▸ MCP Tools: http://localhost:${PORT}/api/mcp/tools`);
   console.log(`▸ LLM Mesh:  http://localhost:${PORT}/api/llm-mesh`);
+  console.log(`▸ Studex One: http://localhost:${PORT}/studex-one/public/index.html`);
 });

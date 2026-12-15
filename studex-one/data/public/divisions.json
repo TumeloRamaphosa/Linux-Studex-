@@ -1,0 +1,15 @@
+{
+  "provenance": { "kind": "source", "source": "Founder brief 2026-12-15 + studex-company-brain/group/company.md (2026-12-14)", "retrievedAt": "2026-12-15" },
+  "divisions": [
+    { "id": "group", "name": "Studex Group", "kind": "group", "summary": "Holding company. Group-wide view rolls up every division.", "aliases": ["Studex Group (spine)", "Studex Group", "Platform"] },
+    { "id": "meat", "name": "Studex Meat", "kind": "operating", "summary": "Premium Halaal Wagyu and Ankole beef.", "aliases": ["Studex Meat", "AutoMEat"] },
+    { "id": "global-markets", "name": "Studex Global Markets", "kind": "operating", "summary": "B2B commodity trading.", "aliases": ["Global Markets", "Studex Global Markets"] },
+    { "id": "super-agents", "name": "Studex Super Agents", "kind": "operating", "summary": "AI agent SaaS for SMEs, incl. Stud-Bot and the Dark Factory.", "aliases": ["Super Agents", "StudBot", "Dark Factory"] },
+    { "id": "coffee", "name": "Studex Coffee", "kind": "operating", "summary": "Women-grown coffee trading.", "aliases": ["Coffee", "Black Cloud / Coffee"] },
+    { "id": "wheat", "name": "Studex Wheat", "kind": "operating", "summary": "Grain trading.", "aliases": ["Wheat"] },
+    { "id": "animal-exchange", "name": "Animal Exchange", "kind": "operating", "summary": "Wildlife conservation exchange.", "aliases": ["Animal Exchange", "Wildlife"] },
+    { "id": "nestvm", "name": "NestVM", "kind": "platform", "summary": "Machines and VMs the agents run on.", "aliases": ["NestVM"] },
+    { "id": "queen-mother", "name": "Queen Mother", "kind": "operating", "summary": "Lounge and sleepwear house.", "aliases": ["Queen Mother"] },
+    { "id": "ryde", "name": "Ryde", "kind": "operating", "summary": "Ride app and private VIP rides.", "aliases": ["Ryde"] }
+  ]
+}

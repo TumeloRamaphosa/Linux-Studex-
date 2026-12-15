@@ -1,0 +1,177 @@
+{
+  "name": "Studex One: Factory Tracker every 10 minutes",
+  "nodes": [
+    {
+      "id": "249e32c8-f48f-5764-84f9-0f799acbee2c",
+      "name": "Every 10 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        200
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 10
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "640cdf43-ffba-5947-88da-c5fb4290143e",
+      "name": "Fetch tracker summary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        200
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.STUDEX_ONE_URL }}/api/one/tracker/summary?minutes=10",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "7cebf96b-446f-5828-8de7-91eabf2e82b7",
+      "name": "Format entries",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        200
+      ],
+      "parameters": {
+        "jsCode": "const s = $input.first().json;\nreturn s.entries.map(e => ({ json: { Task: `[Studex One] ${e.text}`.slice(0, 200), Agent: e.agent, Stage: e.status === 'shipped' ? 'QA' : 'Building', at: e.at } }));"
+      }
+    },
+    {
+      "id": "c833a54e-d603-5eb6-85d4-14a354930e36",
+      "name": "Gate: tracker sync switched on",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        960,
+        200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $env.STUDEX_TRACKER_NOTION === 'on' }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "730204ec-16ba-56d6-8fcf-c9f712a1e242",
+      "name": "External: Add Factory Board row",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        1200,
+        200
+      ],
+      "parameters": {
+        "resource": "databasePage",
+        "databaseId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "PLACEHOLDER_FACTORY_BOARD_DATABASE_ID"
+        },
+        "title": "={{ $json.Task }}",
+        "propertiesUi": {
+          "propertyValues": []
+        }
+      },
+      "credentials": {
+        "notionApi": {
+          "id": "PLACEHOLDER_STUDEX_NOTION",
+          "name": "PLACEHOLDER studex notion"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every 10 minutes": {
+      "main": [
+        [
+          {
+            "node": "Fetch tracker summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch tracker summary": {
+      "main": [
+        [
+          {
+            "node": "Format entries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format entries": {
+      "main": [
+        [
+          {
+            "node": "Gate: tracker sync switched on",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate: tracker sync switched on": {
+      "main": [
+        [
+          {
+            "node": "External: Add Factory Board row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Johannesburg",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "studex-one"
+    },
+    {
+      "name": "engineering"
+    }
+  ]
+}

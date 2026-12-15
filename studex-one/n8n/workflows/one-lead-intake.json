@@ -1,0 +1,177 @@
+{
+  "name": "Studex One: lead intake and draft reply",
+  "nodes": [
+    {
+      "id": "8523492a-0f3d-5a1d-85f2-eebc870d3539",
+      "name": "New lead",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        200
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "studex-one/lead",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "PLACEHOLDER_STUDEX_ONE_WEBHOOK_HEADER",
+          "name": "PLACEHOLDER studex one webhook header"
+        }
+      }
+    },
+    {
+      "id": "01096266-4af6-5ba9-8bb0-0ad59a66e3a9",
+      "name": "Qualify lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        200
+      ],
+      "parameters": {
+        "jsCode": "const b = $input.first().json.body || {};\nconst score = (b.company ? 1 : 0) + (b.budgetZar > 0 ? 1 : 0) + (b.timeline ? 1 : 0);\nreturn [{ json: { id: b.id, name: b.company || 'Unknown', divisionId: b.divisionId || 'group', stage: score >= 2 ? 'qualified' : 'lead', valueZar: Number(b.budgetZar) || 0 } }];"
+      }
+    },
+    {
+      "id": "1e2f96cb-6f54-59dc-8673-513c60788455",
+      "name": "Store lead in Studex One",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.STUDEX_ONE_URL }}/api/one/records/clients",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "a71d5656-84de-59b7-803c-5b274fda98a9",
+      "name": "Gate: reply drafts enabled",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        960,
+        200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $env.STUDEX_SALES_DRAFTS === 'on' }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "06cbb745-f3fe-5e46-8c78-899d4fd5bf1a",
+      "name": "External: Draft reply to lead",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1200,
+        200
+      ],
+      "parameters": {
+        "resource": "draft",
+        "operation": "create",
+        "subject": "Thanks for reaching out",
+        "message": "Thanks for your enquiry. (Draft for founder review.)",
+        "options": {}
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PLACEHOLDER_STUDEX_GMAIL",
+          "name": "PLACEHOLDER studex gmail"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "New lead": {
+      "main": [
+        [
+          {
+            "node": "Qualify lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qualify lead": {
+      "main": [
+        [
+          {
+            "node": "Store lead in Studex One",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store lead in Studex One": {
+      "main": [
+        [
+          {
+            "node": "Gate: reply drafts enabled",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate: reply drafts enabled": {
+      "main": [
+        [
+          {
+            "node": "External: Draft reply to lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Johannesburg",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "studex-one"
+    },
+    {
+      "name": "sales"
+    }
+  ]
+}

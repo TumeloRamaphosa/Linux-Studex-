@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: HTTP API: views, approval flow and audit over the wire
+ok 1 - HTTP API: views, approval flow and audit over the wire
+  ---
+  duration_ms: 77.293677
+  type: 'test'
+  ...
+# Subtest: group-wide counts equal the sum of every division (additive metrics)
+ok 2 - group-wide counts equal the sum of every division (additive metrics)
+  ---
+  duration_ms: 44.036543
+  type: 'test'
+  ...
+# Subtest: a division with no source rows says so instead of inventing a number
+ok 3 - a division with no source rows says so instead of inventing a number
+  ---
+  duration_ms: 1.863913
+  type: 'test'
+  ...
+# Subtest: unknown division is rejected
+ok 4 - unknown division is rejected
+  ---
+  duration_ms: 1.748651
+  type: 'test'
+  ...
+# Subtest: OpenClaw cannot execute anything that the founder has not approved
+ok 5 - OpenClaw cannot execute anything that the founder has not approved
+  ---
+  duration_ms: 2.306384
+  type: 'test'
+  ...
+# Subtest: agents cannot approve, even with a guessed token
+ok 6 - agents cannot approve, even with a guessed token
+  ---
+  duration_ms: 0.344915
+  type: 'test'
+  ...
+# Subtest: with no founder token configured, nobody can approve
+ok 7 - with no founder token configured, nobody can approve
+  ---
+  duration_ms: 1.26198
+  type: 'test'
+  ...
+# Subtest: founder approval lets only OpenClaw execute, once, before expiry
+ok 8 - founder approval lets only OpenClaw execute, once, before expiry
+  ---
+  duration_ms: 0.43714
+  type: 'test'
+  ...
+# Subtest: unknown actions and requesters are refused
+ok 9 - unknown actions and requesters are refused
+  ---
+  duration_ms: 0.158761
+  type: 'test'
+  ...
+# Subtest: the audit trail detects edits, deletions and reordering
+ok 10 - the audit trail detects edits, deletions and reordering
+  ---
+  duration_ms: 1.19272
+  type: 'test'
+  ...
+# Subtest: eight departments in the order of the brief
+ok 11 - eight departments in the order of the brief
+  ---
+  duration_ms: 4.823295
+  type: 'test'
+  ...
+# Subtest: every agent named in the brief has the responsibility it was given
+ok 12 - every agent named in the brief has the responsibility it was given
+  ---
+  duration_ms: 2.223269
+  type: 'test'
+  ...
+# Subtest: every department metric id resolves for every department
+ok 13 - every department metric id resolves for every department
+  ---
+  duration_ms: 14.688051
+  type: 'test'
+  ...
+# Subtest: validator rejects bad records
+ok 14 - validator rejects bad records
+  ---
+  duration_ms: 0.288967
+  type: 'test'
+  ...
+# Subtest: committed exports are up to date with the definitions
+ok 15 - committed exports are up to date with the definitions
+  ---
+  duration_ms: 4.451902
+  type: 'test'
+  ...
+# Subtest: every workflow is exported inactive
+ok 16 - every workflow is exported inactive
+  ---
+  duration_ms: 0.122712
+  type: 'test'
+  ...
+# Subtest: connections only reference real nodes and node names are unique
+ok 17 - connections only reference real nodes and node names are unique
+  ---
+  duration_ms: 0.270671
+  type: 'test'
+  ...
+# Subtest: every External node sits downstream of a Gate node
+ok 18 - every External node sits downstream of a Gate node
+  ---
+  duration_ms: 0.264547
+  type: 'test'
+  ...
+# Subtest: no credentials in git, and Gmail only drafts
+ok 19 - no credentials in git, and Gmail only drafts
+  ---
+  duration_ms: 0.54545
+  type: 'test'
+  ...
+# Subtest: the tracker workflow runs every ten minutes
+ok 20 - the tracker workflow runs every ten minutes
+  ---
+  duration_ms: 0.131821
+  type: 'test'
+  ...
+# Subtest: every metric in every department and division carries a provenance label
+ok 21 - every metric in every department and division carries a provenance label
+  ---
+  duration_ms: 44.10799
+  type: 'test'
+  ...
+# Subtest: numbers with no real feed yet are labelled synthetic, never source
+ok 22 - numbers with no real feed yet are labelled synthetic, never source
+  ---
+  duration_ms: 2.165677
+  type: 'test'
+  ...
+# Subtest: source-backed headline numbers match the Notion and GitHub snapshots exactly
+ok 23 - source-backed headline numbers match the Notion and GitHub snapshots exactly
+  ---
+  duration_ms: 1.448368
+  type: 'test'
+  ...
+# Subtest: public aggregates are exactly what the private snapshot produces
+ok 24 - public aggregates are exactly what the private snapshot produces
+  ---
+  duration_ms: 2.252553
+  type: 'test'
+  ...
+# Subtest: nothing committed leaks private titles, machine or client names
+ok 25 - nothing committed leaks private titles, machine or client names
+  ---
+  duration_ms: 10.423675
+  type: 'test'
+  ...
+# Subtest: a real ticket feed replaces synthetic tickets and flips the label to source
+ok 26 - a real ticket feed replaces synthetic tickets and flips the label to source
+  ---
+  duration_ms: 18.016726
+  type: 'test'
+  ...
+# Subtest: invalid records and unknown divisions are rejected
+ok 27 - invalid records and unknown divisions are rejected
+  ---
+  duration_ms: 1.515344
+  type: 'test'
+  ...
+# Subtest: factory tracker keeps a ten-minute window and renders markdown
+ok 28 - factory tracker keeps a ten-minute window and renders markdown
+  ---
+  duration_ms: 0.293444
+  type: 'test'
+  ...
+# Subtest: no API keys or tokens anywhere in Studex One or its docs
+ok 29 - no API keys or tokens anywhere in Studex One or its docs
+  ---
+  duration_ms: 9.261157
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 297.225926

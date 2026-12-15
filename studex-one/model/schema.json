@@ -1,0 +1,154 @@
+{
+  "$id": "studex-one/model/schema.json",
+  "title": "Studex One shared data model",
+  "description": "One model for every department and division. Every record carries provenance so the UI can tell real numbers from synthetic test data.",
+  "definitions": {
+    "provenance": {
+      "type": "object",
+      "required": ["kind", "source"],
+      "properties": {
+        "kind": { "enum": ["source", "live", "derived", "synthetic"] },
+        "source": { "type": "string", "minLength": 3 },
+        "retrievedAt": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "division": {
+      "type": "object",
+      "required": ["id", "name", "kind", "provenance"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string" },
+        "kind": { "enum": ["group", "operating", "platform"] },
+        "summary": { "type": "string" },
+        "aliases": { "type": "array", "items": { "type": "string" } },
+        "provenance": { "$ref": "#/definitions/provenance" }
+      }
+    },
+    "department": {
+      "type": "object",
+      "required": ["id", "name", "order", "charter", "leadAgents", "metrics", "provenance"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string" },
+        "order": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "charter": { "type": "string" },
+        "leadAgents": { "type": "array", "items": { "type": "string" } },
+        "metrics": { "type": "array", "items": { "type": "string" } },
+        "workflows": { "type": "array", "items": { "type": "string" } },
+        "provenance": { "$ref": "#/definitions/provenance" }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "required": ["id", "name", "responsibility", "departments", "authority", "provenance"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string" },
+        "responsibility": { "type": "string" },
+        "departments": { "type": "array", "items": { "type": "string" } },
+        "authority": { "enum": ["prepare", "review", "coordinate", "execute-after-approval", "approve"] },
+        "runtime": { "type": "string" },
+        "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "provenance": { "$ref": "#/definitions/provenance" }
+      }
+    },
+    "task": {
+      "type": "object",
+      "required": ["id", "title", "stage", "departmentId", "provenance"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "stage": { "enum": ["Intake", "Spec'd", "Building", "QA", "Awaiting Chief Lord", "Shipped", "Blocked"] },
+        "departmentId": { "type": "string" },
+        "divisionId": { "type": "string" },
+        "ownerAgent": { "type": "string" },
+        "gate": { "enum": ["None", "Security", "Compliance / KYC", "CFO", "Brand"] },
+        "evidence": { "type": ["string", "null"] },
+        "provenance": { "$ref": "#/definitions/provenance" }
+      }
+    },
+    "workflow": {
+      "type": "object",
+      "required": ["id", "name", "departmentId", "file", "trigger", "gates", "provenance"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string" },
+        "departmentId": { "type": "string" },
+        "file": { "type": "string" },
+        "trigger": { "enum": ["schedule", "webhook", "manual"] },
+        "gates": { "type": "array", "items": { "type": "string" } },
+        "reuses": { "type": "array", "items": { "type": "string" } },
+        "provenance": { "$ref": "#/definitions/provenance" }
+      }
+    },
+    "client": {
+      "type": "object",
+      "required": ["id", "name", "divisionId", "stage", "provenance"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "divisionId": { "type": "string" },
+        "stage": { "enum": ["lead", "qualified", "proposal", "negotiation", "won", "lost"] },
+        "valueZar": { "type": "number", "minimum": 0 },
+        "provenance": { "$ref": "#/definitions/provenance" }
+      }
+    },
+    "ticket": {
+      "type": "object",
+      "required": ["id", "divisionId", "status", "priority", "openedAt", "provenance"],
+      "properties": {
+        "id": { "type": "string" },
+        "divisionId": { "type": "string" },
+        "status": { "enum": ["open", "pending", "resolved"] },
+        "priority": { "enum": ["low", "normal", "high", "urgent"] },
+        "channel": { "enum": ["email", "whatsapp", "web", "phone"] },
+        "openedAt": { "type": "string" },
+        "resolvedAt": { "type": ["string", "null"] },
+        "provenance": { "$ref": "#/definitions/provenance" }
+      }
+    },
+    "financialRecord": {
+      "type": "object",
+      "required": ["id", "divisionId", "type", "amountZar", "date", "status", "provenance"],
+      "properties": {
+        "id": { "type": "string" },
+        "divisionId": { "type": "string" },
+        "type": { "enum": ["revenue", "expense", "budget", "proposal"] },
+        "category": { "type": "string" },
+        "amountZar": { "type": "number" },
+        "date": { "type": "string" },
+        "status": { "enum": ["recorded", "proposed", "frozen", "approved"] },
+        "provenance": { "$ref": "#/definitions/provenance" }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "required": ["id", "action", "requestedBy", "status", "requestedAt"],
+      "properties": {
+        "id": { "type": "string" },
+        "action": { "type": "string" },
+        "target": { "type": "string" },
+        "requestedBy": { "type": "string" },
+        "status": { "enum": ["pending", "approved", "rejected", "expired", "executed"] },
+        "requestedAt": { "type": "string" },
+        "decidedBy": { "type": ["string", "null"] },
+        "decidedAt": { "type": ["string", "null"] },
+        "expiresAt": { "type": ["string", "null"] }
+      }
+    },
+    "auditEvent": {
+      "type": "object",
+      "required": ["seq", "at", "actor", "action", "prevHash", "hash"],
+      "properties": {
+        "seq": { "type": "integer", "minimum": 0 },
+        "at": { "type": "string" },
+        "actor": { "type": "string" },
+        "action": { "type": "string" },
+        "detail": { "type": "object" },
+        "prevHash": { "type": "string" },
+        "hash": { "type": "string" }
+      }
+    }
+  }
+}

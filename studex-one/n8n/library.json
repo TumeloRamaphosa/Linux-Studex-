@@ -1,0 +1,146 @@
+{
+  "generatedFrom": "n8n/definitions.mjs",
+  "workflows": [
+    {
+      "id": "one-factory-tracker",
+      "name": "Studex One: Factory Tracker every 10 minutes",
+      "departmentId": "engineering",
+      "file": "n8n/workflows/one-factory-tracker.json",
+      "trigger": "schedule",
+      "gates": [
+        "STUDEX_TRACKER_NOTION switch must be \"on\""
+      ],
+      "reuses": [
+        "deploy/n8n daily-status-to-notion pattern (PR #30)",
+        "Notion Factory Board schema"
+      ],
+      "provenance": {
+        "kind": "derived",
+        "source": "studex-one/n8n/definitions.mjs"
+      }
+    },
+    {
+      "id": "one-daily-exec-brief",
+      "name": "Studex One: 06:00 executive brief (Gmail draft)",
+      "departmentId": "executive",
+      "file": "n8n/workflows/one-daily-exec-brief.json",
+      "trigger": "schedule",
+      "gates": [
+        "Draft only; founder sends"
+      ],
+      "reuses": [
+        "Founder 6 AM email rhythm"
+      ],
+      "provenance": {
+        "kind": "derived",
+        "source": "studex-one/n8n/definitions.mjs"
+      }
+    },
+    {
+      "id": "one-approval-gate",
+      "name": "Studex One: approval gate and OpenClaw hand-off",
+      "departmentId": "governance",
+      "file": "n8n/workflows/one-approval-gate.json",
+      "trigger": "webhook",
+      "gates": [
+        "Founder approves in the Studex One console with the founder token",
+        "OpenClaw only runs approved, unexpired requests"
+      ],
+      "reuses": [
+        "deploy/approval-gates.md (PR #30)",
+        "openclaw-intake gateway"
+      ],
+      "provenance": {
+        "kind": "derived",
+        "source": "studex-one/n8n/definitions.mjs"
+      }
+    },
+    {
+      "id": "one-ticket-triage",
+      "name": "Studex One: support ticket triage (local Ollama)",
+      "departmentId": "support",
+      "file": "n8n/workflows/one-ticket-triage.json",
+      "trigger": "webhook",
+      "gates": [
+        "Reply is a Gmail draft, never sent"
+      ],
+      "reuses": [
+        "Agent farm Ollama workers",
+        "openclaw-intake schemas"
+      ],
+      "provenance": {
+        "kind": "derived",
+        "source": "studex-one/n8n/definitions.mjs"
+      }
+    },
+    {
+      "id": "one-agent-health",
+      "name": "Studex One: agent health check every 5 minutes",
+      "departmentId": "people",
+      "file": "n8n/workflows/one-agent-health.json",
+      "trigger": "schedule",
+      "gates": [
+        "Read-only on the Agent OS; writes only to the Studex One tracker"
+      ],
+      "reuses": [
+        "Linux-Studex server /api/status"
+      ],
+      "provenance": {
+        "kind": "derived",
+        "source": "studex-one/n8n/definitions.mjs"
+      }
+    },
+    {
+      "id": "one-ledger-import",
+      "name": "Studex One: ledger import from CSV",
+      "departmentId": "finance",
+      "file": "n8n/workflows/one-ledger-import.json",
+      "trigger": "manual",
+      "gates": [
+        "Manual run only; import is read-in, no payments"
+      ],
+      "reuses": [
+        "CashClaw finance agent"
+      ],
+      "provenance": {
+        "kind": "derived",
+        "source": "studex-one/n8n/definitions.mjs"
+      }
+    },
+    {
+      "id": "one-content-queue",
+      "name": "Studex One: weekly content plan to approval queue",
+      "departmentId": "marketing",
+      "file": "n8n/workflows/one-content-queue.json",
+      "trigger": "schedule",
+      "gates": [
+        "Publishing is requested, never done; founder approves"
+      ],
+      "reuses": [
+        "Weekly Meat and StudBot content plan (Saturday 18:00)"
+      ],
+      "provenance": {
+        "kind": "derived",
+        "source": "studex-one/n8n/definitions.mjs"
+      }
+    },
+    {
+      "id": "one-lead-intake",
+      "name": "Studex One: lead intake and draft reply",
+      "departmentId": "sales",
+      "file": "n8n/workflows/one-lead-intake.json",
+      "trigger": "webhook",
+      "gates": [
+        "Reply is a Gmail draft, never sent"
+      ],
+      "reuses": [
+        "openclaw-intake qualify rules",
+        "Sales Command pipeline"
+      ],
+      "provenance": {
+        "kind": "derived",
+        "source": "studex-one/n8n/definitions.mjs"
+      }
+    }
+  ]
+}

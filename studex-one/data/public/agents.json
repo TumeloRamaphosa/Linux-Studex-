@@ -1,0 +1,20 @@
+{
+  "provenance": { "kind": "source", "source": "Founder brief 2026-12-15 (agent responsibilities) + server/agents/*.js (runtime agents)", "retrievedAt": "2026-12-15" },
+  "agents": [
+    { "id": "bloop", "name": "Bloop", "responsibility": "UI and design system", "departments": ["marketing", "engineering"], "authority": "prepare", "color": "#FF7A1A" },
+    { "id": "toro", "name": "Toro", "responsibility": "Application development", "departments": ["engineering", "sales"], "authority": "prepare", "color": "#E2553B" },
+    { "id": "quill", "name": "Quill", "responsibility": "Architecture and requirements", "departments": ["engineering", "finance"], "authority": "prepare", "color": "#D9A441" },
+    { "id": "nibb", "name": "Nibb", "responsibility": "Integration research", "departments": ["engineering", "people"], "authority": "prepare", "color": "#6FB7A8" },
+    { "id": "vexa", "name": "Vexa", "responsibility": "Independent review", "departments": ["governance", "executive", "finance"], "authority": "review", "color": "#B06CF0" },
+    { "id": "zuzu", "name": "Zuzu", "responsibility": "Automated testing", "departments": ["engineering", "support"], "authority": "prepare", "color": "#4FA3FF" },
+    { "id": "plix", "name": "Plix", "responsibility": "Documentation", "departments": ["marketing", "people"], "authority": "prepare", "color": "#E9E6DF" },
+    { "id": "rumo", "name": "Rumo", "responsibility": "Release preparation", "departments": ["engineering"], "authority": "prepare", "color": "#9BCF53" },
+    { "id": "hermes", "name": "Hermes", "responsibility": "Project management", "departments": ["executive", "sales", "support", "people"], "authority": "coordinate", "runtime": "server/agents/hermes.js", "color": "#7B61FF" },
+    { "id": "openclaw", "name": "OpenClaw", "responsibility": "Authorized execution", "departments": ["governance"], "authority": "execute-after-approval", "color": "#CC5500" },
+    { "id": "founder", "name": "Agent Chief Lord", "responsibility": "Founder. The only approver.", "departments": ["executive", "governance"], "authority": "approve", "color": "#F5F5F2" }
+  ],
+  "runtimeAgents": {
+    "note": "Agents served by the existing Linux-Studex server (server/index.js). Studex One reads their in-process status at /api/status; it is a process report, not a heartbeat from a VM.",
+    "map": { "hermes": "hermes", "cashclaw": "finance", "openhuman": "engineering", "cursor": "engineering", "farm": "engineering" }
+  }
+}

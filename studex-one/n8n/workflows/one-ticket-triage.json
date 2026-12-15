@@ -1,0 +1,232 @@
+{
+  "name": "Studex One: support ticket triage (local Ollama)",
+  "nodes": [
+    {
+      "id": "1048b8e0-0c52-51b1-800f-06bd9b618c39",
+      "name": "New support ticket",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        200
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "studex-one/ticket",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "PLACEHOLDER_STUDEX_ONE_WEBHOOK_HEADER",
+          "name": "PLACEHOLDER studex one webhook header"
+        }
+      }
+    },
+    {
+      "id": "45f54b8d-9dfa-5e13-8be8-999cdb48c256",
+      "name": "Normalise ticket",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        200
+      ],
+      "parameters": {
+        "jsCode": "const b = $input.first().json.body || {};\nreturn [{ json: { id: b.id, divisionId: b.divisionId || 'group', channel: b.channel || 'email', text: String(b.text || '').slice(0, 4000), openedAt: new Date().toISOString() } }];"
+      }
+    },
+    {
+      "id": "6d4a4bb9-a160-58d3-83ff-56074c43189f",
+      "name": "Classify with local model",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.OLLAMA_URL }}/api/generate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $env.OLLAMA_MODEL || 'llama3.2', stream: false, prompt: 'Classify this support ticket priority as low, normal, high or urgent. Reply with one word.\\n\\n' + $json.text }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "b0f8f19c-d6a4-52ab-80c4-13036e753bc9",
+      "name": "Build ticket record",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        200
+      ],
+      "parameters": {
+        "jsCode": "const t = $('Normalise ticket').first().json;\nconst p = String($input.first().json.response || 'normal').toLowerCase().match(/low|normal|high|urgent/);\nreturn [{ json: { id: t.id, divisionId: t.divisionId, status: 'open', priority: p ? p[0] : 'normal', channel: t.channel, openedAt: t.openedAt, resolvedAt: null } }];"
+      }
+    },
+    {
+      "id": "29e08601-869e-5ccb-8732-f47954f420a0",
+      "name": "Store ticket in Studex One",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.STUDEX_ONE_URL }}/api/one/records/tickets",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "0dd04493-cebd-5388-8966-e9af2cbd0a39",
+      "name": "Gate: reply drafts enabled",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $env.STUDEX_SUPPORT_DRAFTS === 'on' }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "92694325-e145-5d18-80c2-7482a2e4376d",
+      "name": "External: Draft acknowledgement",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1680,
+        200
+      ],
+      "parameters": {
+        "resource": "draft",
+        "operation": "create",
+        "subject": "We have your request",
+        "message": "Thanks, we have your request and will come back to you. (Draft for founder review.)",
+        "options": {}
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PLACEHOLDER_STUDEX_GMAIL",
+          "name": "PLACEHOLDER studex gmail"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "New support ticket": {
+      "main": [
+        [
+          {
+            "node": "Normalise ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalise ticket": {
+      "main": [
+        [
+          {
+            "node": "Classify with local model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify with local model": {
+      "main": [
+        [
+          {
+            "node": "Build ticket record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build ticket record": {
+      "main": [
+        [
+          {
+            "node": "Store ticket in Studex One",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store ticket in Studex One": {
+      "main": [
+        [
+          {
+            "node": "Gate: reply drafts enabled",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate: reply drafts enabled": {
+      "main": [
+        [
+          {
+            "node": "External: Draft acknowledgement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Johannesburg",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "studex-one"
+    },
+    {
+      "name": "support"
+    }
+  ]
+}
