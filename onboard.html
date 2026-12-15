@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudBot onboarding bay</title>
+<meta name="claude:search" content="A clickable design mockup of a 3D cyberpunk onboarding flow, where a talking robot guide walks a new client, partner or team member through seven steps: who you are, your business, compliance clearance, naming a mech and its crew, choosing its brain and budget, and a launch bay that waits for approval. Black glass hangar with gold and orange light, a glossy robot with a claw arm, terminal-style panels. Nothing is sent; every value is sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07070a;--panel:rgba(14,13,12,.82);--line:#ff9f0a;--gold:#c9a84c;--gold2:#ffd27a;--orange:#ff9f0a;--ember:#ff5f57;--ink:#f3ecdc;--dim:#b3a891;--ok:#7fd88b}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 45%,rgba(0,0,0,.75) 100%)}
+.scan{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+header{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:14px;padding:14px max(16px,3vw);z-index:5}
+.brand{font:400 26px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em;color:var(--gold2)}
+.brand small{display:block;font:400 11px/1.2 "Space Mono",monospace;letter-spacing:0;color:var(--dim)}
+.rail{display:flex;gap:6px;margin-left:auto;align-items:center}
+.rail button{width:28px;height:28px;border-radius:50%;border:1px solid #5a4a2a;background:#0d0c0b;color:var(--dim);font:700 11px "Space Mono",monospace;cursor:pointer;padding:0}
+.rail button.on{background:var(--orange);color:#120b00;border-color:var(--orange);box-shadow:0 0 14px rgba(255,159,10,.7)}
+.rail button:disabled{opacity:.35;cursor:not-allowed}
+.rail button.done{border-color:var(--gold);color:var(--gold2)}
+.ghost{border:1px solid #5a4a2a;background:rgba(10,9,8,.7);color:var(--ink);font:400 13px "Space Mono",monospace;padding:0 12px;min-height:36px;border-radius:6px;cursor:pointer}
+.ghost:hover{border-color:var(--orange)}
+.bubble{position:fixed;z-index:4;left:max(16px,3vw);bottom:24px;max-width:min(420px,calc(100vw - 32px));background:rgba(8,7,6,.86);border:1px solid var(--gold);border-radius:14px 14px 14px 4px;padding:14px 16px 12px;box-shadow:0 0 30px rgba(201,168,76,.25)}
+.bubble b{display:flex;align-items:center;gap:8px;font:700 12px "Space Mono",monospace;color:var(--orange)}
+.bubble b i{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px var(--orange)}
+.bubble p{margin:6px 0 10px;font-size:16px;line-height:1.45;min-height:3em}
+.bubble .ctl{display:flex;gap:8px;flex-wrap:wrap}
+.hud{position:fixed;z-index:4;right:max(16px,3vw);top:86px;bottom:20px;width:min(440px,calc(100vw - 32px));background:var(--panel);border:2px solid var(--line);border-radius:4px;display:flex;flex-direction:column;backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 40px rgba(255,159,10,.18)}
+.hud .top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 6px}
+.hud .top h2{margin:0;font:400 34px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em;color:var(--orange)}
+.hud .top span{font:400 12px "Space Mono",monospace;color:var(--dim)}
+.body{padding:6px 18px 12px;overflow:auto;flex:1}
+.body h3{font:700 13px "Space Mono",monospace;color:var(--orange);margin:16px 0 6px;padding-bottom:4px;border-bottom:1px solid #3a3226}
+.body p{margin:4px 0 10px;color:var(--dim);font-size:15px}
+label{display:block;font:400 14px "Space Mono",monospace;color:var(--orange);margin:10px 0 4px}
+input[type=text],input[type=email],textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:#0b0a09;border:1px solid #4a3e2a;border-radius:4px;padding:10px 12px;min-height:44px}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #5a4a2a;background:#0d0c0b;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold);color:#140f02;border-color:var(--gold2)}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.role{border:2px solid #3a3226;background:#0d0c0b;border-radius:4px;padding:10px 8px;text-align:center;cursor:pointer;color:var(--ink);font:inherit}
+.role svg{width:40px;height:40px;display:block;margin:0 auto 4px}
+.role strong{display:block;font:700 13px "Space Mono",monospace}
+.role small{font-size:12px;color:var(--dim)}
+.role[aria-pressed=true]{border-color:var(--orange);box-shadow:0 0 16px rgba(255,159,10,.35)}
+.gate{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;align-items:center;font:400 14px "Space Mono",monospace}
+.dot{width:12px;height:12px;border-radius:50%}
+.g{background:var(--ok);box-shadow:0 0 8px var(--ok)}.a{background:var(--orange);box-shadow:0 0 8px var(--orange)}.r{background:var(--ember);box-shadow:0 0 8px var(--ember)}
+.gate em{font-style:normal;color:var(--dim);font-size:12px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:15px;color:var(--ink)}
+.check input{width:22px;height:22px;accent-color:var(--orange);flex:none;margin-top:1px}
+.swatches{display:flex;gap:10px}
+.sw{width:44px;height:44px;border-radius:50%;border:2px solid #2a2a2a;cursor:pointer}
+.sw[aria-pressed=true]{border-color:#fff;box-shadow:0 0 14px currentColor}
+.opt{display:flex;gap:10px;align-items:center;border:1px solid #3a3226;border-radius:4px;padding:10px 12px;margin:8px 0;cursor:pointer;background:#0b0a09}
+.opt input{accent-color:var(--orange);width:20px;height:20px}
+.opt span{flex:1}.opt em{font:400 12px "Space Mono",monospace;color:var(--dim);font-style:normal}
+.bars .row{display:grid;grid-template-columns:7.5em 1fr 4em;gap:10px;align-items:center;font:400 13px "Space Mono",monospace;margin:6px 0}
+.bars .track{height:10px;background:#1d1a15;border-radius:2px}
+.bars .fill{height:100%;background:var(--orange);border-radius:2px}
+.total{display:flex;justify-content:space-between;font:400 30px "Bebas Neue",sans-serif;color:var(--gold2);margin-top:8px}
+.fetch{font:400 13.5px/1.75 "Space Mono",monospace;display:grid;grid-template-columns:8.5em 1fr;column-gap:10px}
+.fetch dt{color:var(--orange)}.fetch dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
+.palette{display:flex;gap:4px;margin:8px 0 4px}.palette i{width:26px;height:12px}
+.lock{margin-top:14px;border:1px dashed var(--gold);padding:12px;border-radius:4px;font:400 13px "Space Mono",monospace;color:var(--gold2)}
+.foot{display:flex;gap:10px;padding:12px 18px 16px;border-top:1px solid #3a3226}
+.btn{flex:1;min-height:48px;border-radius:4px;font:400 22px/1 "Bebas Neue",sans-serif;letter-spacing:.05em;cursor:pointer;border:2px solid var(--orange)}
+.go{background:var(--orange);color:#140b00}.go:hover{background:var(--gold2)}
+.back{background:transparent;color:var(--ink);flex:0 0 33%}
+.note{font:400 12px "Space Mono",monospace;color:var(--dim);margin-top:10px}
+#notes{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.72);display:none;align-items:stretch;justify-content:flex-end}
+#notes.open{display:flex}
+#notes article{width:min(640px,100%);height:100%;overflow:auto;background:#0b0a09;border-left:2px solid var(--gold);padding:24px max(18px,3vw) 40px}
+#notes h2{font:400 40px/1.05 "Bebas Neue",sans-serif;color:var(--gold2);margin:0 0 6px}
+#notes h3{font:700 14px "Space Mono",monospace;color:var(--orange);margin:24px 0 8px}
+#notes p,#notes li{color:var(--ink);font-size:15.5px}
+#notes ul{padding-left:18px;margin:6px 0}
+#notes code{font:13px "Space Mono",monospace;color:var(--gold2);overflow-wrap:anywhere}
+.tok{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.tok div{display:flex;gap:8px;align-items:center;font:400 12px "Space Mono",monospace;color:var(--dim)}
+.tok i{width:28px;height:28px;border-radius:4px;border:1px solid #333}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vs div{border:1px solid #3a3226;padding:10px 12px;border-radius:4px}
+.vs b{display:block;font:700 13px "Space Mono",monospace;color:var(--orange)}
+.vs p{margin:4px 0 0;font-size:14px!important;color:var(--dim)!important}
+.fallback{position:fixed;inset:0;display:none;place-items:center;color:var(--dim);font:13px "Space Mono",monospace}
+@media (max-width:860px){
+ header{padding:10px 16px}
+ .rail button{width:24px;height:24px;font-size:10px}
+ .brand{font-size:22px}
+ .bubble{top:auto;bottom:calc(46vh + 22px);right:16px;max-width:none;padding:10px 12px 10px}
+ .bubble p{font-size:15px;min-height:2.6em;margin:4px 0 8px}
+ .hud{top:auto;left:16px;right:16px;width:auto;bottom:12px;height:46vh}
+ .hud .top h2{font-size:28px}
+}
+@media (max-width:420px){.rail{gap:4px}.roles{grid-template-columns:repeat(2,minmax(0,1fr))}.brand small{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="3D hangar with the Claw robot guide" role="img"></canvas>
+<div class="vignette"></div><div class="scan"></div>
+<div class="fallback" id="fb">3D view needs WebGL. The flow still works.</div>
+
+<header>
+  <div class="brand">STUDEX · ONBOARDING BAY<small>linux-studex / onboard.html · preview</small></div>
+  <nav class="rail" id="rail" aria-label="Onboarding steps"></nav>
+  <button class="ghost" id="openNotes" type="button">Design notes</button>
+</header>
+
+<section class="bubble" aria-live="polite">
+  <b><i></i>CLAW · STUDBOT GUIDE</b>
+  <p id="say"></p>
+  <div class="ctl">
+    <button class="ghost" id="voice" type="button" aria-pressed="false">Voice: off</button>
+    <button class="ghost" id="again" type="button">Say it again</button>
+  </div>
+</section>
+
+<form class="hud" id="hud" autocomplete="off">
+  <div class="top"><h2 id="title"></h2><span id="count"></span></div>
+  <div class="body" id="body"></div>
+  <div class="foot">
+    <button class="btn back" type="button" id="back">Back</button>
+    <button class="btn go" type="submit" id="next">Next</button>
+  </div>
+</form>
+
+<div id="notes" role="dialog" aria-modal="true" aria-labelledby="nh">
+<article>
+  <button class="ghost" type="button" id="closeNotes" style="float:right">Close</button>
+  <h2 id="nh">Design notes</h2>
+  <p>A 3D hangar where Claw, the StudBot guide with an open claw arm, talks a new client, partner or team member into their own mech in seven steps. Black glass and gold from the Studex films, the orange terminal frame from the phone launcher, the crew cards from the Hermes factory board.</p>
+
+  <h3>Where it sits in Linux-Studex</h3>
+  <ul>
+    <li><code>onboard.html</code> sits at the repo root, next to <code>dashboard.html</code>. The server in <code>server/index.js</code> already serves the repo root as static files, so it opens at <code>/onboard.html</code> with no new server.</li>
+    <li>Claw's words come from Hermes, the gateway agent, through <code>POST /api/agents/hermes/chat</code>. The README notes no endpoint has authentication, so the public page needs its own small gated endpoint before any client sees it.</li>
+    <li>The clearance step and the mech manifest follow the Mech Hangar onboarding gate rules: Pending KYC cannot move past step 3, keys pasted into fields are blocked, and go-live stays locked.</li>
+    <li>The finished request lands on the Mech Hangar register as Draft, waiting for the Agent Chief Lord.</li>
+  </ul>
+
+  <h3>Look</h3>
+  <div class="tok">
+    <div><i style="background:#07070a"></i>Obsidian #07070A</div>
+    <div><i style="background:#c9a84c"></i>Studex gold #C9A84C</div>
+    <div><i style="background:#ff9f0a"></i>Terminal orange #FF9F0A</div>
+    <div><i style="background:#ff5f57"></i>Ember #FF5F57</div>
+    <div><i style="background:#f3ecdc"></i>Ink #F3ECDC</div>
+  </div>
+  <p>Type: Bebas Neue for titles, Space Mono for terminal labels, Inter for reading. These are the repo's own design system fonts.</p>
+
+  <h3>Claw's voice: free and paid options</h3>
+  <div class="vs">
+    <div><b>Free, open source</b><p>Piper or Kokoro text to speech on the Model House, Whisper for listening, Ollama for the words.</p></div>
+    <div><b>Paid</b><p>An ElevenLabs voice agent, with Claude or Gemini for the words.</p></div>
+  </div>
+  <p>This mockup uses the browser's built-in voice so you can hear the idea. The mic is not available inside this preview.</p>
+
+  <h3>3D build</h3>
+  <ul>
+    <li>Three.js now (free, open source). For the real Claw, a rigged model made in Blender (free) or Meshy (paid), with mouth shapes driven by the voice.</li>
+    <li>On phones the scene drops particles and keeps 30 frames a second.</li>
+  </ul>
+
+  <h3>What is mocked here</h3>
+  <ul>
+    <li>Every name, field value and estimate is sample data. The cost bars use the sample rates in the draft onboarding plan, not prices.</li>
+    <li>Nothing is saved or sent. Request launch only shows the waiting screen.</li>
+  </ul>
+</article>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+{
+const ROLES=[
+ {id:"helm",n:"Helm",d:"coordinates",c:"#ff9f0a"},
+ {id:"scribe",n:"Scribe",d:"docs, notes",c:"#c9a84c"},
+ {id:"ops",n:"Ops",d:"daily work",c:"#ff5f57"},
+ {id:"audit",n:"Audit",d:"checks",c:"#7fd88b"},
+ {id:"sales",n:"Sales",d:"drafts only",c:"#ffd27a"},
+ {id:"research",n:"Research",d:"finds things",c:"#8fc6ff"}
+];
+const BRAINS=[
+ {id:"ollama",n:"Ollama on your mech",t:"free, open source",cost:0},
+ {id:"vllm",n:"vLLM on your mech",t:"free, open source",cost:0},
+ {id:"claude",n:"Claude API",t:"paid",cost:1200},
+ {id:"gemini",n:"Gemini API",t:"paid",cost:900}
+];
+const TOOLS=["Notion","Google Drive","Shopify","Slack","WhatsApp","Obsidian","GitHub","ClickUp"];
+const ACCENTS=[["Gold","#c9a84c"],["Orange","#ff9f0a"],["Ember","#ff5f57"],["Ice","#8fc6ff"]];
+const S={who:"Client",name:"Naledi Khumalo",company:"Kalahari Grain Co",country:"South Africa",email:"naledi@example.com",sell:"Bulk maize and sorghum to millers across Southern Africa",goal:"Answer buyer requests the same day and keep stock and contracts in one place",tools:["Notion","WhatsApp","Google Drive"],consent:false,nda:true,kyc:"pending",mech:"KALAHARI-01",accent:"#c9a84c",roles:["helm","ops","audit"],brain:"ollama",voice:true,sent:false};
+
+const STEPS=[
+ {t:"Boot",line:()=>"Systems online. I'm Claw, your StudBot guide. I'll get you into your own mech in about five minutes. First, who's coming aboard?",cam:0},
+ {t:"Who you are",line:()=>"Tell me who you are. Only what we need to set you up, nothing more.",cam:1},
+ {t:"Your business",line:()=>"Now your business. Everything here becomes your mech's memory, kept in your own vault and nobody else's.",cam:1},
+ {t:"Clearance",line:()=>S.kyc==="pending"?"Before any machine is built we clear compliance. Your KYC is still pending, so your mech stays parked in the bay until it clears.":"Clearance is green. Let's build your mech.",cam:2},
+ {t:"Your mech",line:()=>`Name your mech and pick its crew. ${S.roles.length} crew picked so far. Helm keeps them working together.`,cam:3},
+ {t:"Brain and budget",line:()=>"Choose the brain. Open source models run free on your own mech. Paid models are sharper on hard tasks.",cam:3},
+ {t:"Launch bay",line:()=>S.sent?"Request logged. The Agent Chief Lord reviews every mech before it goes live. I'll ping you the moment the bay doors open.":`${S.mech} is ready for review. Nothing goes live until the Agent Chief Lord approves it.`,cam:4}
+];
+let step=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function botSvg(c){return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="17" r="11" fill="#111" stroke="${c}" stroke-width="2"/><rect x="13" y="14" width="4" height="5" rx="2" fill="${c}"/><rect x="23" y="14" width="4" height="5" rx="2" fill="${c}"/><path d="M15 22q5 4 10 0" stroke="${c}" stroke-width="2" fill="none"/><line x1="20" y1="6" x2="20" y2="2" stroke="${c}" stroke-width="2"/><circle cx="20" cy="2" r="1.8" fill="#ff9f0a"/><rect x="12" y="29" width="16" height="9" rx="4" fill="#111" stroke="${c}" stroke-width="2"/></svg>`}
+function est(){const b=BRAINS.find(x=>x.id===S.brain);const r={"Mech VM":650,"Storage":120,"Crew":90*S.roles.length,"Voice":S.voice?300:0,"Model":b.cost};r.total=Object.values(r).reduce((a,v)=>a+v,0);return r}
+function gates(){return [
+ ["Company and contact",S.company&&S.email?"g":"r",S.company?"on file":"missing"],
+ ["Data consent (POPIA)",S.consent?"g":"r",S.consent?"accepted":"needed"],
+ ["Written NDA",S.nda?"g":"r",S.nda?"signed":"needed"],
+ ["KYC",S.kyc==="clear"?"g":"a",S.kyc==="clear"?"cleared":"pending"],
+ ["Counsel sign-off",S.kyc==="clear"?"g":"a",S.kyc==="clear"?"done":"after KYC"]
+]}
+const cleared=()=>gates().every(g=>g[1]==="g");
+
+const VIEWS=[
+ ()=>`<p>Pick the path that fits. Claw changes what it asks for each one.</p>
+  <h3>I'm joining as</h3><div class="chips">${["Client","Partner","Team member"].map(w=>`<button type="button" class="chip" data-who="${w}" aria-pressed="${S.who===w}">${w}</button>`).join("")}</div>
+  <h3>What happens next</h3>
+  <dl class="fetch"><dt>step 1</dt><dd>who you are</dd><dt>step 2</dt><dd>your business</dd><dt>step 3</dt><dd>clearance</dd><dt>step 4</dt><dd>name your mech and crew</dd><dt>step 5</dt><dd>brain and budget</dd><dt>step 6</dt><dd>launch bay, waits for approval</dd></dl>
+  <p class="note">Sample person and company used throughout.</p>`,
+ ()=>`<label for="f-name">Your name</label><input type="text" id="f-name" data-k="name" value="${esc(S.name)}">
+  <label for="f-company">Company</label><input type="text" id="f-company" data-k="company" value="${esc(S.company)}">
+  <label for="f-country">Country</label><input type="text" id="f-country" data-k="country" value="${esc(S.country)}">
+  <label for="f-email">Work email</label><input type="email" id="f-email" data-k="email" value="${esc(S.email)}">
+  <p class="note">Never type passwords or keys here. Claw blocks them.</p>`,
+ ()=>`<label for="f-sell">What you sell</label><textarea id="f-sell" data-k="sell">${esc(S.sell)}</textarea>
+  <label for="f-goal">What should your mech take off your plate?</label><textarea id="f-goal" data-k="goal">${esc(S.goal)}</textarea>
+  <h3>Tools you already use</h3><div class="chips">${TOOLS.map(t=>`<button type="button" class="chip" data-tool="${t}" aria-pressed="${S.tools.includes(t)}">${t}</button>`).join("")}</div>`,
+ ()=>`<p>Every light must be green before a mech is built.</p>
+  <div class="gate">${gates().map(g=>`<span class="dot ${g[1]}"></span><span>${g[0]}</span><em>${g[2]}</em>`).join("")}</div>
+  <label class="check"><input type="checkbox" id="f-consent" ${S.consent?"checked":""}> <span>I agree to how my data is processed, kept and deleted, and to what my mech may do.</span></label>
+  <label class="check"><input type="checkbox" id="f-kyc" ${S.kyc==="clear"?"checked":""}> <span>Demo only: pretend KYC and counsel have cleared</span></label>
+  <p class="note">${cleared()?"All clear. Step 4 is open.":"Steps 4 to 6 stay locked until every light is green."}</p>`,
+ ()=>`<label for="f-mech">Mech name</label><input type="text" id="f-mech" data-k="mech" value="${esc(S.mech)}">
+  <h3>Hull colour</h3><div class="swatches">${ACCENTS.map(a=>`<button type="button" class="sw" data-acc="${a[1]}" style="background:${a[1]};color:${a[1]}" aria-label="${a[0]}" aria-pressed="${S.accent===a[1]}"></button>`).join("")}</div>
+  <h3>Crew</h3><div class="roles">${ROLES.map(r=>`<button type="button" class="role" data-role="${r.id}" aria-pressed="${S.roles.includes(r.id)}">${botSvg(r.c)}<strong>${r.n}</strong><small>${r.d}</small></button>`).join("")}</div>`,
+ ()=>{const e=est(),mx=Math.max(1,...Object.entries(e).filter(x=>x[0]!=="total").map(x=>x[1]));return `<h3>Brain</h3>${BRAINS.map(b=>`<label class="opt"><input type="radio" name="brain" value="${b.id}" ${S.brain===b.id?"checked":""}><span>${b.n}</span><em>${b.t}</em></label>`).join("")}
+  <label class="check"><input type="checkbox" id="f-voice" ${S.voice?"checked":""}> <span>Give my mech a voice</span></label>
+  <h3>Monthly estimate</h3><div class="bars">${Object.entries(e).filter(x=>x[0]!=="total").map(([k,v])=>`<div class="row"><span>${k}</span><div class="track"><div class="fill" style="width:${v/mx*100}%"></div></div><span>${v.toLocaleString()}</span></div>`).join("")}</div>
+  <div class="total"><span>Total</span><span>${e.total.toLocaleString()}</span></div>
+  <p class="note">Sample rates from the draft onboarding plan. Not prices.</p>`},
+ ()=>{const b=BRAINS.find(x=>x.id===S.brain);return `<dl class="fetch">
+  <dt>mech</dt><dd>${esc(S.mech)}</dd><dt>pilot</dt><dd>${esc(S.name)} · ${esc(S.who)}</dd><dt>company</dt><dd>${esc(S.company)}</dd>
+  <dt>crew</dt><dd>${S.roles.map(r=>ROLES.find(x=>x.id===r).n).join(", ")||"none"}</dd><dt>brain</dt><dd>${b.n}</dd>
+  <dt>voice</dt><dd>${S.voice?"on":"off"}</dd><dt>tools</dt><dd>${S.tools.join(", ")||"none"}</dd><dt>status</dt><dd>${S.sent?"Draft · waiting for approval":"Draft"}</dd></dl>
+  <div class="palette"><i style="background:${S.accent}"></i><i style="background:#ff9f0a"></i><i style="background:#ffd27a"></i><i style="background:#111"></i></div>
+  <div class="lock">${S.sent?"Waiting for the Agent Chief Lord. Bay doors locked.":"Go-live is locked. Request launch sends this to the Agent Chief Lord for review."}</div>
+  <p class="note">Mockup: nothing is sent or saved.</p>`}
+];
+
+function canGo(i){return i<=3||cleared()}
+function render(){
+ $("rail").innerHTML=STEPS.map((s,i)=>`<button type="button" data-go="${i}" class="${i===step?"on":i<step?"done":""}" aria-label="Step ${i}: ${s.t}" ${canGo(i)?"":"disabled"}>${i}</button>`).join("");
+ $("title").textContent=STEPS[step].t;
+ $("count").textContent=`${step} / ${STEPS.length-1}`;
+ $("body").innerHTML=VIEWS[step]();
+ $("back").style.visibility=step?"visible":"hidden";
+ const n=$("next");
+ n.textContent=step===STEPS.length-1?(S.sent?"Logged":"Request launch"):step===3&&!cleared()?"Locked":"Next";
+ n.disabled=(step===3&&!cleared())||(step===STEPS.length-1&&S.sent);
+ n.style.opacity=n.disabled?.45:1;
+ W.setStep(step);
+ talk(STEPS[step].line());
+}
+
+let typer,utter;
+function talk(text){
+ clearInterval(typer);const el=$("say");el.textContent="";let i=0;W.talking=true;
+ typer=setInterval(()=>{el.textContent=text.slice(0,++i);if(i>=text.length){clearInterval(typer);if(!speaking)W.talking=false}},22);
+ speak(text);
+}
+let voiceOn=false,speaking=false;
+function speak(text){
+ try{if(!voiceOn||!window.speechSynthesis)return;speechSynthesis.cancel();utter=new SpeechSynthesisUtterance(text);utter.rate=1.02;utter.pitch=.9;
+  const v=speechSynthesis.getVoices().find(v=>/en-(ZA|GB)/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)utter.voice=v;
+  utter.onstart=()=>{speaking=true;W.talking=true};utter.onend=()=>{speaking=false;W.talking=false};speechSynthesis.speak(utter)}catch(e){speaking=false}
+}
+
+$("voice").addEventListener("click",e=>{voiceOn=!voiceOn;e.currentTarget.textContent="Voice: "+(voiceOn?"on":"off");e.currentTarget.setAttribute("aria-pressed",voiceOn);if(voiceOn)speak(STEPS[step].line());else try{speechSynthesis.cancel()}catch(_){}});
+$("again").addEventListener("click",()=>talk(STEPS[step].line()));
+$("back").addEventListener("click",()=>{if(step>0){step--;render()}});
+$("hud").addEventListener("submit",e=>{e.preventDefault();if(step===STEPS.length-1){S.sent=true;W.launch();render();return}if(canGo(step+1)){step++;render()}});
+$("rail").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b&&!b.disabled){step=+b.dataset.go;render()}});
+$("body").addEventListener("input",e=>{const k=e.target.dataset.k;if(k){S[k]=e.target.value;if(k==="mech")W.setMech()}});
+$("body").addEventListener("change",e=>{const t=e.target;
+ if(t.name==="brain"){S.brain=t.value;render()}
+ if(t.id==="f-voice"){S.voice=t.checked;render()}
+ if(t.id==="f-consent"){S.consent=t.checked;render()}
+ if(t.id==="f-kyc"){S.kyc=t.checked?"clear":"pending";render()}
+});
+$("body").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.who){S.who=b.dataset.who;render()}
+ if(b.dataset.tool){const t=b.dataset.tool;S.tools=S.tools.includes(t)?S.tools.filter(x=>x!==t):[...S.tools,t];b.setAttribute("aria-pressed",S.tools.includes(t))}
+ if(b.dataset.acc){S.accent=b.dataset.acc;W.setMech();render()}
+ if(b.dataset.role){const r=b.dataset.role;S.roles=S.roles.includes(r)?S.roles.filter(x=>x!==r):[...S.roles,r];W.setMech();render()}
+});
+$("openNotes").addEventListener("click",()=>{$("notes").classList.add("open");$("closeNotes").focus()});
+$("closeNotes").addEventListener("click",()=>$("notes").classList.remove("open"));
+$("notes").addEventListener("click",e=>{if(e.target.id==="notes")$("notes").classList.remove("open")});
+
+/* ---------- 3D world ---------- */
+const W={talking:false,setStep(){},setMech(){},launch(){}};
+function world(){
+ if(!window.THREE)throw new Error("no three");
+ const cv=$("scene"),small=matchMedia("(max-width:860px)").matches;
+ const R=new THREE.WebGLRenderer({canvas:cv,antialias:!small,alpha:false});
+ R.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));
+ R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
+ const sc=new THREE.Scene();sc.background=new THREE.Color(0x050506);sc.fog=new THREE.FogExp2(0x050506,.055);
+ const cam=new THREE.PerspectiveCamera(42,1,.1,200);
+ const gold=0xc9a84c,orange=0xff9f0a;
+ sc.add(new THREE.HemisphereLight(0x4a3b22,0x050505,.6));
+ const key=new THREE.SpotLight(0xffd27a,60,30,.5,.6);key.position.set(2,9,6);sc.add(key);
+ const rim=new THREE.PointLight(orange,30,14);rim.position.set(-3,3,-3);sc.add(rim);
+ const rim2=new THREE.PointLight(0xff5f57,14,12);rim2.position.set(4,1.5,-2);sc.add(rim2);
+
+ // floor
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshStandardMaterial({color:0x0a0908,metalness:.9,roughness:.32}));
+ floor.rotation.x=-Math.PI/2;sc.add(floor);
+ const grid=new THREE.GridHelper(120,120,orange,0x3a2c12);grid.position.y=.01;grid.material.transparent=true;grid.material.opacity=.35;sc.add(grid);
+ function glowTex(c){const k=document.createElement("canvas");k.width=k.height=128;const g=k.getContext("2d");const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,c);r.addColorStop(.35,c+"66");r.addColorStop(1,c+"00");g.fillStyle=r;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(k)}
+ const gTex=glowTex("#ffb43a");
+ const glow=(s,o)=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map:gTex,color:0xffffff,transparent:true,opacity:o,depthWrite:false,blending:THREE.AdditiveBlending}));m.scale.set(s,s,1);return m};
+ // base ring
+ const ring=new THREE.Mesh(new THREE.RingGeometry(1.15,1.25,96),new THREE.MeshBasicMaterial({color:orange,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.02;sc.add(ring);
+ const ring2=new THREE.Mesh(new THREE.RingGeometry(1.6,1.63,96),new THREE.MeshBasicMaterial({color:gold,transparent:true,opacity:.5,side:THREE.DoubleSide}));ring2.rotation.x=-Math.PI/2;ring2.position.y=.02;sc.add(ring2);
+ const pool=glow(4,.35);pool.position.set(0,.05,0);sc.add(pool);
+
+ // hangar pillars and neon strips
+ const strip=new THREE.MeshBasicMaterial({color:orange});const strip2=new THREE.MeshBasicMaterial({color:gold});
+ const dark=new THREE.MeshStandardMaterial({color:0x0c0b0a,metalness:.7,roughness:.4});
+ for(let i=0;i<10;i++){const side=i%2?1:-1,z=-4-Math.floor(i/2)*5,x=side*7;
+  const p=new THREE.Mesh(new THREE.BoxGeometry(1,12,1),dark);p.position.set(x,6,z);sc.add(p);
+  const s=new THREE.Mesh(new THREE.BoxGeometry(.06,10,.06),i%3?strip:strip2);s.position.set(x-side*.53,6,z+.4);sc.add(s)}
+ for(let i=0;i<6;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(16,.05,.05),strip2);b.position.set(0,11,-4-i*5);sc.add(b)}
+ // holo panels
+ const holo=[];
+ function holoTex(lines){const k=document.createElement("canvas");k.width=512;k.height=300;const g=k.getContext("2d");g.fillStyle="rgba(255,159,10,.08)";g.fillRect(0,0,512,300);g.strokeStyle="#ff9f0a";g.lineWidth=4;g.strokeRect(2,2,508,296);g.font="bold 30px Space Mono, monospace";g.fillStyle="#ff9f0a";g.fillText(lines[0],22,48);g.font="24px Space Mono, monospace";lines.slice(1).forEach((l,i)=>{g.fillStyle=i%2?"#f3ecdc":"#ffd27a";g.fillText(l,22,96+i*40)});return new THREE.CanvasTexture(k)}
+ [[["fetch · mech","host   kalahari-01","brain  ollama","crew   3 droids","status draft"],-3.6,2.6,-2.2,.45],[["clearance","consent  ...","nda      ok","kyc      pending","go-live  locked"],3.6,2.8,-2.6,-.45],[["hermes kanban","working 1","review  0","blocked 0","handoff 27"],0,4.6,-6,0]].forEach(([l,x,y,z,ry])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.52),new THREE.MeshBasicMaterial({map:holoTex(l),transparent:true,opacity:.85,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));m.position.set(x,y,z);m.rotation.y=ry;sc.add(m);holo.push(m)});
+
+ // ---------- Claw ----------
+ const bot=new THREE.Group();sc.add(bot);
+ const gloss=new THREE.MeshPhysicalMaterial({color:0x0b0b0c,metalness:.35,roughness:.12,clearcoat:1,clearcoatRoughness:.06});
+ const goldM=new THREE.MeshStandardMaterial({color:gold,metalness:1,roughness:.28,emissive:0x3a2600});
+ const lit=new THREE.MeshBasicMaterial({color:0xffc24a});
+ const head=new THREE.Group();head.position.y=2.05;bot.add(head);
+ const skull=new THREE.Mesh(new THREE.SphereGeometry(.78,48,40),gloss);skull.scale.set(1.08,.96,1);head.add(skull);
+ const faceRim=new THREE.Mesh(new THREE.TorusGeometry(.6,.025,12,64),goldM);faceRim.position.z=.6;faceRim.scale.set(1.12,.86,1);head.add(faceRim);
+ const eyeG=new THREE.CapsuleGeometry(.07,.1,6,12);const eyes=[-1,1].map(s=>{const e=new THREE.Mesh(eyeG,lit);e.position.set(s*.24,.06,.73);head.add(e);const gl=glow(.5,.6);gl.position.set(s*.24,.06,.78);head.add(gl);return e});
+ const mouth=new THREE.Mesh(new THREE.TorusGeometry(.16,.028,10,32,Math.PI),lit);mouth.rotation.z=Math.PI;mouth.position.set(0,-.17,.74);head.add(mouth);
+ [-1,1].forEach(s=>{const ear=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.16,32),gloss);ear.rotation.z=Math.PI/2;ear.position.x=s*.84;head.add(ear);const er=new THREE.Mesh(new THREE.TorusGeometry(.17,.025,8,32),goldM);er.rotation.y=Math.PI/2;er.position.x=s*.93;head.add(er)});
+ const ant=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.32),goldM);ant.position.y=.88;head.add(ant);
+ const bulb=new THREE.Mesh(new THREE.SphereGeometry(.07,16,16),new THREE.MeshBasicMaterial({color:orange}));bulb.position.y=1.07;head.add(bulb);
+ const bulbG=glow(.7,.9);bulbG.position.y=1.07;head.add(bulbG);
+ // S mark on forehead and chest
+ function sTex(){const k=document.createElement("canvas");k.width=k.height=128;const g=k.getContext("2d");g.font="bold 104px Bebas Neue, Impact, sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillStyle="#ffc24a";g.shadowColor="#ff9f0a";g.shadowBlur=14;g.fillText("S",64,70);return new THREE.CanvasTexture(k)}
+ const st=sTex();
+ const sHead=new THREE.Mesh(new THREE.PlaneGeometry(.3,.3),new THREE.MeshBasicMaterial({map:st,transparent:true,depthWrite:false}));sHead.position.set(0,.42,.66);sHead.rotation.x=-.5;head.add(sHead);
+ const body=new THREE.Mesh(new THREE.SphereGeometry(.55,40,32),gloss);body.scale.set(1,.92,.9);body.position.y=.95;bot.add(body);
+ const belt=new THREE.Mesh(new THREE.TorusGeometry(.5,.03,10,64),goldM);belt.rotation.x=Math.PI/2;belt.position.y=.78;bot.add(belt);
+ const sChest=new THREE.Mesh(new THREE.PlaneGeometry(.34,.34),new THREE.MeshBasicMaterial({map:st,transparent:true,depthWrite:false}));sChest.position.set(0,1.0,.5);bot.add(sChest);
+ [-1,1].forEach(s=>{const f=new THREE.Mesh(new THREE.SphereGeometry(.2,24,16),gloss);f.scale.set(1,.6,1.2);f.position.set(s*.25,.42,.05);bot.add(f)});
+ const lArm=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.32,6,12),gloss);lArm.position.set(-.62,1.0,0);lArm.rotation.z=.45;bot.add(lArm);
+ // the open claw arm
+ const arm=new THREE.Group();arm.position.set(.58,1.12,0);bot.add(arm);
+ const upper=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.34,6,12),gloss);upper.position.y=.24;arm.add(upper);
+ const wrist=new THREE.Mesh(new THREE.TorusGeometry(.1,.025,8,24),goldM);wrist.rotation.x=Math.PI/2;wrist.position.y=.46;arm.add(wrist);
+ const hand=new THREE.Group();hand.position.y=.5;arm.add(hand);
+ const fingers=[-1,1].map(s=>{const p=new THREE.Group();p.position.x=s*.06;hand.add(p);const f=new THREE.Mesh(new THREE.TorusGeometry(.16,.035,8,24,Math.PI*.8),goldM);f.rotation.z=s>0?-.3:Math.PI+.3;f.position.set(s*.02,.15,0);p.add(f);return p});
+ const clawG=glow(.9,.4);clawG.position.y=.7;arm.add(clawG);
+ bot.add(new THREE.PointLight(0xffb43a,4,3).translateY(1.6).translateZ(1));
+
+ // the client's mech, behind Claw
+ const mech=new THREE.Group();mech.position.set(0,0,-4.2);mech.visible=false;sc.add(mech);
+ const hullM=new THREE.MeshStandardMaterial({color:gold,metalness:.9,roughness:.3,emissive:0x000000});
+ const mB=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.3,1),hullM);mB.position.y=2.6;mech.add(mB);
+ const mH=new THREE.Mesh(new THREE.BoxGeometry(.8,.5,.7),gloss);mH.position.y=3.55;mech.add(mH);
+ const visor=new THREE.Mesh(new THREE.BoxGeometry(.62,.1,.05),new THREE.MeshBasicMaterial({color:orange}));visor.position.set(0,3.58,.36);mech.add(visor);
+ [-1,1].forEach(s=>{const l=new THREE.Mesh(new THREE.BoxGeometry(.38,1.9,.5),gloss);l.position.set(s*.45,1,0);mech.add(l);const a=new THREE.Mesh(new THREE.BoxGeometry(.32,1.3,.4),hullM);a.position.set(s*1.0,2.4,0);mech.add(a);const k=new THREE.Mesh(new THREE.BoxGeometry(.4,.06,.52),new THREE.MeshBasicMaterial({color:orange}));k.position.set(s*.45,1.1,.01);mech.add(k)});
+ const crew=new THREE.Group();mech.add(crew);
+ const scan=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,4.2,40,1,true),new THREE.MeshBasicMaterial({color:orange,transparent:true,opacity:.07,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));scan.position.y=2.1;mech.add(scan);
+ const lock=new THREE.Mesh(new THREE.TorusGeometry(2.1,.04,8,64),new THREE.MeshBasicMaterial({color:0xff5f57}));lock.rotation.x=Math.PI/2;lock.position.y=.05;mech.add(lock);
+
+ // dust
+ const N=small?260:700,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*24;pos[i*3+1]=Math.random()*10;pos[i*3+2]=-Math.random()*22+4}
+ const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
+ const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffc24a,size:.04,transparent:true,opacity:.75,depthWrite:false,blending:THREE.AdditiveBlending}));sc.add(dust);
+
+ const CAMS=[[0,2.4,6.2,0,1.6,0],[1.4,2.2,4.4,0,1.8,0],[-2.6,2.9,4.9,0,1.6,-1],[2.8,3.4,6.6,0,2.2,-3],[0,2.2,8.4,0,2.3,-3]];
+ let distK=1,camT=CAMS[0].slice(),camC=CAMS[0].slice(),wave=1,launchT=-1,mechIn=0;
+ W.setStep=i=>{camT=CAMS[STEPS[i].cam].slice();wave=1;mech.visible=i>=4;holo.forEach((h,j)=>h.visible=i<4||j===2);lock.material.color.set(cleared()?0x7fd88b:0xff5f57)};
+ W.setMech=()=>{hullM.color.set(S.accent);while(crew.children.length)crew.remove(crew.children[0]);S.roles.forEach((r,i)=>{const c=ROLES.find(x=>x.id===r).c;const d=new THREE.Mesh(new THREE.SphereGeometry(.18,20,16),new THREE.MeshBasicMaterial({color:c}));const a=i/Math.max(1,S.roles.length)*Math.PI*2;d.userData.a=a;d.position.set(Math.cos(a)*1.9,1.2,Math.sin(a)*1.9);crew.add(d)})};
+ W.launch=()=>{launchT=0};
+ W.setMech();
+
+ function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;
+  const wide=w>860;distK=wide?1:1.8;
+  if(wide){const off=Math.min(460,w*.34);cam.setViewOffset(w+off,h,off,0,w,h)}else{cam.setViewOffset(w,h,0,h*.28,w,h)}
+  cam.fov=wide?42:55;cam.updateProjectionMatrix()}
+ const ro=new ResizeObserver(size);ro.observe(document.body);size();
+
+ const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const clk=new THREE.Clock();let last=0;
+ function tick(){requestAnimationFrame(tick);const t=clk.getElapsedTime();if(small&&t-last<1/30)return;const dt=Math.min(.05,t-last);last=t;
+  const k=reduce?1:1-Math.pow(.02,dt);for(let i=0;i<6;i++)camC[i]+=(camT[i]-camC[i])*k;
+  cam.position.set(camC[3]+(camC[0]-camC[3])*distK,camC[4]+(camC[1]-camC[4])*distK,camC[5]+(camC[2]-camC[5])*distK);cam.lookAt(camC[3],camC[4],camC[5]);
+  if(!reduce){
+   bot.position.y=.12+Math.sin(t*1.6)*.06;bot.rotation.y=Math.sin(t*.4)*.18;head.rotation.z=Math.sin(t*.9)*.04;
+   const blink=(t%4.2)<.12?.15:1;eyes.forEach(e=>e.scale.y=blink);
+   mouth.scale.set(1,W.talking?1+Math.abs(Math.sin(t*18))*1.6:1,1);
+   bulb.material.color.setHSL(.09,1,.5+.15*Math.sin(t*4));bulbG.material.opacity=.6+.3*Math.sin(t*4);
+   wave=Math.max(0,wave-dt*.45);arm.rotation.z=-.35-Math.sin(t*9)*.45*wave-(W.talking?.25:0);
+   const open=.35+.3*Math.sin(t*(W.talking?10:2.5));fingers[0].rotation.z=open;fingers[1].rotation.z=-open;
+   ring.scale.setScalar(1+.04*Math.sin(t*3));pool.material.opacity=.28+.08*Math.sin(t*3);
+   const p=pg.attributes.position.array;for(let i=0;i<N;i++){p[i*3+1]+=dt*.25;if(p[i*3+1]>10)p[i*3+1]=0}pg.attributes.position.needsUpdate=true;
+   holo.forEach((h,j)=>h.position.y+=Math.sin(t*1.2+j)*.0015);
+   if(mech.visible){mechIn=Math.min(1,mechIn+dt*.8);scan.position.y=2.1+Math.sin(t*1.5)*.3;crew.children.forEach(d=>{d.userData.a+=dt*.6;d.position.set(Math.cos(d.userData.a)*1.9,1.2+Math.sin(t*2+d.userData.a)*.15,Math.sin(d.userData.a)*1.9)})}else mechIn=0;
+   mech.scale.setScalar(.001+mechIn);
+   if(launchT>=0){launchT+=dt;scan.material.opacity=.07+.2*Math.abs(Math.sin(launchT*3));lock.scale.setScalar(1+.05*Math.sin(launchT*6))}
+  }
+  R.render(sc,cam)}
+ tick();
+}
+try{world()}catch(e){$("scene").style.display="none";$("fb").style.display="grid"}
+render();
+}
+</script>
+</body>
+</html>
