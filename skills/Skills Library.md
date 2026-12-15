@@ -358,3 +358,29 @@ _Last library update: 2026-11-27_
 | ci-cd-security | Screen first |
 | design-mobile-apps | Screen first |
 | to-questionnaire | Screen first |
+
+## Changelog 2026-12-15
+
++19 skills (19 Screen first, 0 Trusted): ask-matt, wait-what, loop-me, apple-design, prisma-orm-setup, prisma-postgres-setup, prisma-upgrade-v7, supply-chain-security, threejs-animation, threejs-asset-pipeline, threejs-geometry, threejs-interaction, threejs-lighting, threejs-loaders, threejs-materials, threejs-performance, threejs-postprocessing, threejs-shaders, threejs-textures. Catalogue only — no installs.
+
+| Skill | Tier (catalogue) |
+|---|---|
+| ask-matt | Screen first |
+| wait-what | Screen first |
+| loop-me | Screen first |
+| apple-design | Screen first |
+| prisma-orm-setup | Screen first |
+| prisma-postgres-setup | Screen first |
+| prisma-upgrade-v7 | Screen first |
+| supply-chain-security | Screen first |
+| threejs-animation | Screen first |
+| threejs-asset-pipeline | Screen first |
+| threejs-geometry | Screen first |
+| threejs-interaction | Screen first |
+| threejs-lighting | Screen first |
+| threejs-loaders | Screen first |
+| threejs-materials | Screen first |
+| threejs-performance | Screen first |
+| threejs-postprocessing | Screen first |
+| threejs-shaders | Screen first |
+| threejs-textures | Screen first |

@@ -7,9 +7,15 @@ Catalogue of agent skills for Studex. **Catalogue only — nothing here installs
 - `notes/` — one markdown note per skill (YAML frontmatter)
 - `README - How to add a skill.md` — intake process
 
-Updated `2026-12-14` on branch `skills-update-2026-12-14`. Open a PR; do not merge without Agent Chief Lord approval.
+Updated `2026-12-15` on branch `skills-update-2026-12-15`. Open a PR; do not merge without Agent Chief Lord approval.
 
 Never store keys, tokens, invite links, or IPs in this tree.
+
+## Update 2026-12-15
+
+**19 skills added** (all Screen first). Catalogue only — no installs. Sources: mattpocock/skills (3), emilkowalski/skills (1), prisma/skills (3), superagent-ai/skills (1), cloudai-x/threejs-skills (11). See `catalogue.csv`, `NEW-2026-12-15.csv` and `notes/`.
+
+- **Screen first:** ask-matt, wait-what, loop-me, apple-design, prisma-orm-setup, prisma-postgres-setup, prisma-upgrade-v7, supply-chain-security, threejs-animation, threejs-asset-pipeline, threejs-geometry, threejs-interaction, threejs-lighting, threejs-loaders, threejs-materials, threejs-performance, threejs-postprocessing, threejs-shaders, threejs-textures
 
 ## Update 2026-12-14
 
