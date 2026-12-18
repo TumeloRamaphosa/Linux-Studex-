@@ -70,7 +70,7 @@ export function createHandler(store) {
       }
       if (m === 'POST' && n === 1 && parts[0] === 'tracker') {
         const b = await readObject(req);
-        const e = store.tracker.add({ agent: b.agent || actor, status: b.status, text: b.text });
+        const e = store.tracker.add({ agent: b.agent || actor, status: b.status, text: b.text, machine: b.machine });
         store.audit.record(e.agent, 'tracker.entry', { status: e.status });
         return send(res, 201, e);
       }

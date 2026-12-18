@@ -10,6 +10,7 @@
     "snapshot:public": "node bin/build-public-snapshot.mjs",
     "snapshot:github": "node bin/snapshot-github.mjs",
     "tracker": "node bin/tracker.mjs",
+    "nexus": "node bin/nexus.mjs",
     "screenshots": "node bin/screenshots.mjs"
   },
   "engines": { "node": ">=20" },

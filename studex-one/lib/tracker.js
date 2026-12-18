@@ -17,10 +17,13 @@ export class FactoryTracker {
     }
   }
 
-  add({ agent = 'hermes', status = 'progress', text }) {
+  add({ agent = 'hermes', status = 'progress', text, machine }) {
     if (!text || typeof text !== 'string') throw Object.assign(new Error('text is required'), { status: 400 });
     if (!TRACKER_STATUS.includes(status)) throw Object.assign(new Error(`status must be one of ${TRACKER_STATUS.join(', ')}`), { status: 400 });
     const e = { at: this.clock(), agent: String(agent).replace(/[^a-z0-9-]/gi, '').slice(0, 24) || 'unknown', status, text: text.replace(/[\r\n]+/g, ' ').slice(0, 500) };
+    // Optional: which machine the agent reported from, so fleet views can join heartbeats to VMs.
+    const host = machine ? String(machine).toLowerCase().replace(/[^a-z0-9.-]/g, '').slice(0, 63) : '';
+    if (host) e.machine = host;
     this.entries.push(e);
     if (this.file) {
       mkdirSync(path.dirname(this.file), { recursive: true });

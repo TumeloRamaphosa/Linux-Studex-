@@ -14,6 +14,7 @@ Built inside [Linux-Studex-](https://github.com/TumeloRamaphosa/Linux-Studex-) o
 - [[AGENT-ROLES]] — who does what (Bloop, Toro, Quill, Nibb, Vexa, Zuzu, Plix, Rumo, Hermes, OpenClaw)
 - [[WORKFLOW-LIBRARY]] — the eight n8n workflows
 - [[FACTORY-TRACKER]] — dated progress entries
+- [[NEXUS]] — the terminal command centre on the hub: `nexus status|board|log|dispatch|watch` and the tmux layout
 
 ## The one rule about numbers
 Every number on screen carries a label:
@@ -30,6 +31,6 @@ Nothing was copied from the reference screenshots. Departments without a real fe
 ## Run it
 ```bash
 cd studex-one && npm start          # http://127.0.0.1:4100, local only
-npm test                            # 35 tests
+npm test                            # 42 tests
 ```
 Inside the Agent OS: `cd server && npm start`, then open `/studex-one/public/index.html`.
