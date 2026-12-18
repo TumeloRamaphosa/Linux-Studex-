@@ -384,3 +384,12 @@ _Last library update: 2026-11-27_
 | threejs-postprocessing | Screen first |
 | threejs-shaders | Screen first |
 | threejs-textures | Screen first |
+
+## Changelog 2026-12-18
+
++2 skills (2 Screen first, 0 Trusted): ea, ui-research. Catalogue only — no installs.
+
+| Skill | Tier (catalogue) |
+|---|---|
+| ea | Screen first |
+| ui-research | Screen first |
