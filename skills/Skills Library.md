@@ -7,12 +7,12 @@ tags: [index, studex]
 
 Studex Skills Library catalogue. **Catalogue only — no auto-install.** See [[README - How to add a skill]].
 
-_Last library update: 2026-11-27_
+_Last library update: 2026-12-22_
 
 ## Counts by tier
 
-- **Trusted:** 155
-- **Screen first:** 42
+- **Trusted:** 181
+- **Screen first:** 149
 - **Missing:** 2
 
 ## By category
@@ -393,3 +393,18 @@ _Last library update: 2026-11-27_
 |---|---|
 | ea | Screen first |
 | ui-research | Screen first |
+
+## Changelog 2026-12-22
+
++8 skills (8 Screen first, 0 Trusted): agent-wrapped, unslop-anything, caveman, setup-matt-pocock-skills, setup-ts-deep-modules, teach, ask-emil, learn-taste. Catalogue only — no installs.
+
+| Skill | Tier (catalogue) |
+|---|---|
+| agent-wrapped | Screen first |
+| unslop-anything | Screen first |
+| caveman | Screen first |
+| setup-matt-pocock-skills | Screen first |
+| setup-ts-deep-modules | Screen first |
+| teach | Screen first |
+| ask-emil | Screen first |
+| learn-taste | Screen first |
