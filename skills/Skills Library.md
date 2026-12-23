@@ -7,12 +7,12 @@ tags: [index, studex]
 
 Studex Skills Library catalogue. **Catalogue only — no auto-install.** See [[README - How to add a skill]].
 
-_Last library update: 2026-12-22_
+_Last library update: 2026-12-23_
 
 ## Counts by tier
 
-- **Trusted:** 181
-- **Screen first:** 149
+- **Trusted:** 184
+- **Screen first:** 157
 - **Missing:** 2
 
 ## By category
@@ -408,3 +408,21 @@ _Last library update: 2026-12-22_
 | teach | Screen first |
 | ask-emil | Screen first |
 | learn-taste | Screen first |
+
+## Changelog 2026-12-23
+
++11 skills (3 Trusted, 8 Screen first): video-shotcraft, anything2explainer, video-talkcraft, caveman-compress, caveman-review, caveman-commit, obsidian-markdown, obsidian-bases, json-canvas, obsidian-cli, obsidian-headless. Catalogue only — no installs.
+
+| Skill | Tier (catalogue) |
+|---|---|
+| video-shotcraft | Screen first |
+| anything2explainer | Screen first |
+| video-talkcraft | Screen first |
+| caveman-compress | Screen first |
+| caveman-review | Screen first |
+| caveman-commit | Screen first |
+| obsidian-markdown | Trusted |
+| obsidian-bases | Trusted |
+| json-canvas | Trusted |
+| obsidian-cli | Screen first |
+| obsidian-headless | Screen first |

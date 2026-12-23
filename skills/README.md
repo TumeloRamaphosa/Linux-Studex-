@@ -7,9 +7,16 @@ Catalogue of agent skills for Studex. **Catalogue only — nothing here installs
 - `notes/` — one markdown note per skill (YAML frontmatter)
 - `README - How to add a skill.md` — intake process
 
-Updated `2026-12-22` on branch `skills-update-2026-12-22`. Open a PR; do not merge without Agent Chief Lord approval.
+Updated `2026-12-23` on branch `skills-update-2026-12-23`. Open a PR; do not merge without Agent Chief Lord approval.
 
 Never store keys, tokens, invite links, or IPs in this tree.
+
+## Update 2026-12-23
+
+**11 skills added** (3 Trusted, 8 Screen first). Catalogue only — no installs. Sources: Vincentwei1021/video-shotcraft (1), Vincentwei1021/anything2explainer (1), Vincentwei1021/video-talkcraft (1), JuliusBrussee/caveman (3), obsidianmd/obsidian-skills (5). See `catalogue.csv`, `NEW-2026-12-23.csv` and `notes/`.
+
+- **Trusted:** obsidian-markdown, obsidian-bases, json-canvas
+- **Screen first:** video-shotcraft, anything2explainer, video-talkcraft, caveman-compress, caveman-review, caveman-commit, obsidian-cli, obsidian-headless
 
 ## Update 2026-12-22
 
