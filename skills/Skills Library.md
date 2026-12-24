@@ -7,12 +7,12 @@ tags: [index, studex]
 
 Studex Skills Library catalogue. **Catalogue only — no auto-install.** See [[README - How to add a skill]].
 
-_Last library update: 2026-12-23_
+_Last library update: 2026-12-24_
 
 ## Counts by tier
 
 - **Trusted:** 184
-- **Screen first:** 157
+- **Screen first:** 167
 - **Missing:** 2
 
 ## By category
@@ -22,7 +22,9 @@ _Last library update: 2026-12-23_
 - [[claude-api|claude-api]] — Trusted — Claude API / Anthropic SDK reference (models, tools, MCP, caching)
 - [[coding-standards|coding-standards]] — Screen first — Coding standards pack for Claude Code agents
 - [[command-development|Command Development]] — Trusted — Build Claude Code slash commands / skills
+- [[investigate-first|investigate-first]] — Screen first — Diagnose ambiguous failures with evidence-ranked hypotheses before editing code
 - [[senior-backend|senior-backend]] — Screen first — Senior backend engineering templates for Claude Code
+- [[verify-and-stop|verify-and-stop]] — Screen first — Prove work meets acceptance via focused gate runs without expanding scope
 
 ### Design
 
@@ -46,6 +48,10 @@ _Last library update: 2026-12-23_
 - [[frontend-design|frontend-design]] — Trusted — Translate design concepts into polished frontend UI
 - [[ui-ux-pro-max|ui-ux-pro-max]] — Screen first — Design intelligence for professional UI/UX across platforms
 - [[web-design-guidelines|web-design-guidelines]] — Trusted — Modern web design principles (typography, color, spacing)
+
+### Docs
+
+- [[perfect-docs|perfect-docs]] — Screen first — Target architecture for library or product docs sites (Learn/Guides/Reference, source-checked examples)
 
 ### Frontend
 
@@ -86,6 +92,7 @@ _Last library update: 2026-12-23_
 - [[sandbox-migrate-to-next|sandbox-migrate-to-next]] — Trusted — Migrate Sandbox apps to Next
 - [[sandbox-next|sandbox-next]] — Trusted — Cloudflare Sandbox Next apps
 - [[sandbox-stable|sandbox-stable]] — Trusted — Cloudflare Sandbox stable
+- [[taste-copywriting|taste-copywriting]] — Screen first — Write or edit website and interface copy in ordinary, precise language
 - [[vercel-agent|vercel-agent]] — Trusted — Vercel Agent dashboard/Slack
 - [[vercel-cli|vercel-cli]] — Trusted — Vercel CLI
 - [[vercel-cli-with-tokens|vercel-cli-with-tokens]] — Screen first — Vercel CLI workflows using access tokens (non-interactive auth)
@@ -103,6 +110,7 @@ _Last library update: 2026-12-23_
 - [[verification|verification]] — Trusted — Full-story verification
 - [[web-artifacts-builder|web-artifacts-builder]] — Trusted — Build multi-component HTML artifacts with React/Tailwind/shadcn
 - [[web-perf|web-perf]] — Trusted — Website performance audit
+- [[webmcp-gen|webmcp-gen]] — Screen first — Build and validate experimental WebMCP tools for existing web pages
 - [[webapp-testing|webapp-testing]] — Trusted — Test local web apps with Playwright (verify UI, screenshots, console)
 - [[workers-best-practices|workers-best-practices]] — Trusted — Workers best practices
 - [[workers-profiling|workers-profiling]] — Trusted — Profile CPU/memory on deployed Cloudflare Workers and Durable Objects
@@ -115,6 +123,12 @@ _Last library update: 2026-12-23_
 - [[flagship|flagship]] — Trusted — Cloudflare Flagship feature flags: OpenFeature SDKs, targeting rules, percentage rollouts, kill switches
 - [[neon-postgres|neon-postgres]] — not yet screened — Neon serverless Postgres guidance for agents - exact scope not verified
 - [[supabase|supabase]] — not yet screened — Supabase product guidance for agents (database, auth, storage, edge functions) - exact scope not verified
+- [[prisma-compute|prisma-compute]] — Screen first — Deploy and operate apps on Prisma Compute using the Prisma 8 CLI
+- [[prisma-postgres-upgrade|prisma-postgres-upgrade]] — Screen first — Upgrade PostgreSQL apps from Prisma ORM 6 or 7 to Prisma 8 in one pass
+
+### Automation
+
+- [[electron|electron]] — Screen first — Automate Electron desktop apps via agent-browser and Chrome DevTools Protocol
 
 ### Testing
 
@@ -157,6 +171,11 @@ _Last library update: 2026-12-23_
 - [[tasks-setup|tasks-setup]] — Trusted — Notion task board setup
 - [[writing-guidelines|writing-guidelines]] — Trusted — Review docs/prose against Vercel writing guidelines
 - [[xlsx|xlsx]] — Trusted — Create and edit spreadsheet files
+
+### Obsidian
+
+- [[defuddle|defuddle]] — Screen first — Extract clean Markdown from HTML web pages with Defuddle CLI for vault ingestion
+- [[knap|knap]] — Screen first — Render Markdown templates with variables from JSON, CSV, or Defuddle output via Knap CLI
 
 ### Security
 
@@ -426,3 +445,20 @@ _Last library update: 2026-12-23_
 | json-canvas | Trusted |
 | obsidian-cli | Screen first |
 | obsidian-headless | Screen first |
+
+## Changelog 2026-12-24
+
++10 skills (10 Screen first, 0 Trusted): defuddle, knap, webmcp-gen, electron, prisma-compute, prisma-postgres-upgrade, taste-copywriting, perfect-docs, investigate-first, verify-and-stop. Catalogue only — no installs.
+
+| Skill | Tier (catalogue) |
+|---|---|
+| defuddle | Screen first |
+| knap | Screen first |
+| webmcp-gen | Screen first |
+| electron | Screen first |
+| prisma-compute | Screen first |
+| prisma-postgres-upgrade | Screen first |
+| taste-copywriting | Screen first |
+| perfect-docs | Screen first |
+| investigate-first | Screen first |
+| verify-and-stop | Screen first |

@@ -7,9 +7,17 @@ Catalogue of agent skills for Studex. **Catalogue only — nothing here installs
 - `notes/` — one markdown note per skill (YAML frontmatter)
 - `README - How to add a skill.md` — intake process
 
-Updated `2026-12-23` on branch `skills-update-2026-12-23`. Open a PR; do not merge without Agent Chief Lord approval.
+Updated `2026-12-24` on branch `skills-update-2026-12-24`. Open a PR; do not merge without Agent Chief Lord approval.
 
 Never store keys, tokens, invite links, or IPs in this tree.
+
+## Update 2026-12-24
+
+**10 skills added** (0 Trusted, 10 Screen first). Catalogue only — no installs. Sources: obsidianmd/obsidian-skills (2), vercel-labs/agent-browser (2), prisma/skills (2), leonxlnx/taste-skill (1), mattpocock/skills (1), JuliusBrussee/caveman (2). See `catalogue.csv`, `NEW-2026-12-24.csv` and `notes/`.
+
+Upstream updates spotted (no new catalogue rows): `vercel-labs/skills` (`feat(git): add minimum age and verified commit settings`, 2026-12-23) and `anthropics/skills` (`claude-api` updated for Opus 5.6 / Sonnet 5.6 / async tools, 2026-12-22).
+
+- **Screen first:** defuddle, knap, webmcp-gen, electron, prisma-compute, prisma-postgres-upgrade, taste-copywriting, perfect-docs, investigate-first, verify-and-stop
 
 ## Update 2026-12-23
 
